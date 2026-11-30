@@ -220,6 +220,8 @@ Hence, in backend, elegance / simplicity = fast = best.
 
 In frontend, simplicity does not translate to prettier.
 
+Frontend, by nature, can be buggier than backend (display error is fine, crashing DB etc is not).
+
 So even the best frontend code is ugly => best for LLM.
 
 #### Activity
