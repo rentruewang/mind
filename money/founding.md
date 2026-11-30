@@ -31,3 +31,16 @@ Going wide = bigger market, more usecases
 Going focused (niche) = smaller market, more tailored, need to extract more.
 
 Before starting a company you need to assess, `audience * value produced` as the total market.
+
+## Frontend vs Backend
+
+Good frontend (API) = simple -> easy to copy
+
+Good backend (platform) = powerful -> difficult to copy
+
+Spark / OS ties frontend to backend so they are difficult to copy.
+SQL frontend too uniform so they have lots of alternative implementations.
+
+LLM frontend: just text.
+LLM backend: just model.
+No wonder it's so easy to copy!

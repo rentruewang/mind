@@ -21,6 +21,9 @@ dev = [
     "isort>=6.0.1",
     "mypy>=1.16.0",
 ]
+docs = [
+    "zensical>=0.1.4",
+]
 
 
 [tool.autoflake]
