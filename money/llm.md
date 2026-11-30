@@ -146,7 +146,17 @@ Coding speed is never the bottleneck. If so, programmars would have all had to t
 
 Reality is, before this "vibe coding norm", coders write < 1000 lines per day.
 
-15. Anecdotes
+15. Regression
+
+LLM likes to write tests that "mold" to the implementation, and not the specs.
+
+This is perhaps due to the code generation process of agents.
+
+Hence, vibe coded projects tend to have regressions often, because both reviewer power and tests do not catch up to LLM's coding speed.
+
+E.g. I paid for readest, which is vibe coded. Dev is super nice and responds within 3 hrs on discord. Still, regressions are often.
+
+16. Anecdotes
 
 > Unfortunately the reality of LLM-based contributions has been mostly negative for us, from an increase in background noise due to worthless drive-by PRs full of hallucinations (that wouldn’t even compile, let alone pass CI), to insane 10 thousand line long first time PRs. In-between we also received plenty of PRs that looked fine on the surface, some of which explicitly claimed to not have made use of LLMs, but where follow-up discussions immediately made it clear that the author was sneakily consulting an LLM and regurgitating its mistake-filled replies to us.
 
