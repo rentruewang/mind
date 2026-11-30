@@ -146,7 +146,17 @@ Coding speed is never the bottleneck. If so, programmars would have all had to t
 
 Reality is, before this "vibe coding norm", coders write < 1000 lines per day.
 
-15. Anecdotes
+15. Regression
+
+LLM likes to write tests that "mold" to the implementation, and not the specs.
+
+This is perhaps due to the code generation process of agents.
+
+Hence, vibe coded projects tend to have regressions often, because both reviewer power and tests do not catch up to LLM's coding speed.
+
+E.g. I paid for readest, which is vibe coded. Dev is super nice and responds within 3 hrs on discord. Still, regressions are often.
+
+16. Anecdotes
 
 > Unfortunately the reality of LLM-based contributions has been mostly negative for us, from an increase in background noise due to worthless drive-by PRs full of hallucinations (that wouldn’t even compile, let alone pass CI), to insane 10 thousand line long first time PRs. In-between we also received plenty of PRs that looked fine on the surface, some of which explicitly claimed to not have made use of LLMs, but where follow-up discussions immediately made it clear that the author was sneakily consulting an LLM and regurgitating its mistake-filled replies to us.
 
@@ -210,6 +220,20 @@ But for new code, unless you walk it step by step, it usually generates slop (wo
 
 For frontend, perhaps it's amazing (personally I don't care about frontend so it can be slop).
 
+#### Frontend
+
+Frontend = optimize for reading / viewing.
+
+Backend = everything else.
+
+Hence, in backend, elegance / simplicity = fast = best.
+
+In frontend, simplicity does not translate to prettier.
+
+Frontend, by nature, can be buggier than backend (display error is fine, crashing DB etc is not).
+
+So even the best frontend code is ugly => best for LLM.
+
 #### Activity
 
 Why vibe coded software has so much activity?
@@ -248,19 +272,6 @@ Maybe you can convert text to numbers to make it valuable. However, for regressi
 2. Ambiguity: Text cannot be interpreted reliably.
 
 3. Reproducibilty: LLM itself cannot be easily predicted. E.g. on documents, you need to run to see if it works on a specific type of docs (like a sorting algorithm that needs to be run and verified with human eyes to see if it works, would be less useful).
-
-## Frontend vs Backend
-
-Good frontend (API) = simple -> easy to copy
-
-Good backend (platform) = powerful -> difficult to copy
-
-Spark / OS ties frontend to backend so they are difficult to copy.
-SQL frontend too uniform so they have lots of alternative implementations.
-
-LLM frontend: just text.
-LLM backend: just model.
-No wonder it's so easy to copy!
 
 ## Not AGI!
 

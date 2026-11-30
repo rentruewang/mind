@@ -1,0 +1,9 @@
+[project]
+site_name = "Mind"
+site_url = "https://mind.rentruewang.com/"
+repo_url = "https://github.com/rentruewang/mind"
+repo_name = "rentruewang/mind"
+
+[project.markdown_extensions]
+pymdownx.snippets.base_path = ["."]
+pymdownx.snippets.check_paths = true
