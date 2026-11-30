@@ -210,6 +210,18 @@ But for new code, unless you walk it step by step, it usually generates slop (wo
 
 For frontend, perhaps it's amazing (personally I don't care about frontend so it can be slop).
 
+#### Frontend
+
+Frontend = optimize for reading / viewing.
+
+Backend = everything else.
+
+Hence, in backend, elegance / simplicity = fast = best.
+
+In frontend, simplicity does not translate to prettier.
+
+So even the best frontend code is ugly => best for LLM.
+
 #### Activity
 
 Why vibe coded software has so much activity?
