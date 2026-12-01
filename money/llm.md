@@ -2,6 +2,10 @@
 
 ## Fair evaluation
 
+!!! note
+
+    I have been a hater(?) for the longest time, so here's a fair evaluation after extensive use after a month.
+
 A fair evaluation of LLM below:
 
 LLM's main market seems to be coding, so the evaluation is coding focused.
@@ -21,7 +25,7 @@ Pros:
 Cons:
 
 - Does not work without supervision: The code it generates are terrible.
-  Vibe coding is still not viable at a high level. 
+  Vibe coding is still not viable at a high level.
 - It doesn't actually speed up in code implemenation compared to myself,
   though it is less painful and I can do something else in the process.
 - Still doesn't work well on green field projects that are novel.
