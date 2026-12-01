@@ -1,4 +1,88 @@
-## LLM
+# LLM
+
+### Fair evaluation
+
+!!! note
+
+    I have been a hater(?) for the longest time, so here's a fair evaluation after extensive use after a month.
+
+A fair evaluation of LLM below:
+
+LLM's main market seems to be coding, so the evaluation is coding focused.
+
+!!! note
+
+    The analysis below is for **production** code.
+    For one off / demo it's amazing.
+    For document reading etc it's also great (see **information system**).
+
+Pros:
+
+- It makes coding less painful (remove frustration) because it doesn't make stupid mistake (e.g. off by 1)
+- It frees up time for you to do something else in the process.
+  Even though I'm faster than gen / test / review loop, the LLM tasks can be done while I relax,
+  which improves long term motivation, honestly my personal bottleneck.
+- Cowork is the killer application, as it couples testing and generation.
+  Chatgpt free + harness is actually enough with the way I use it.
+- It works best when you can supervise every step, and every step is easy.
+  If you keep every chunk it generates simple, it can be good.
+  But if you prompt it and ask it to generate a lot of code at once it'll be bad.
+  Because of the **information system** property (search this document for mentions of this term).
+- I use it in a tight way: tight loop where I control every step, tasks are tightly scoped.
+  This is cheaper / faster / better (due to reasons below).
+
+Cons:
+
+- Does not work without supervision: The code it generates are terrible (locally good, globally bad).
+  Vibe coding is still not viable at a high level,
+  will hit a soft wall due to exponential search space (see below).
+- It doesn't actually speed up in code implementation compared to myself,
+  though it is less painful and I can do something else in the process.
+- Still doesn't work well on green field projects that are novel.
+- Frontier models are mostly pointless for my use:
+  small models suffice for the small tasks it's good at,
+  and regardless of how big the models are, big chunks of vibe coded code will be bad,
+  due to the way agents generate (see gen / test section),
+  and the way agents are trained (average at best).
+  E.g. a 30 line implementation will be the same for any size, even chatgpt free.
+- It cannot generate clean code.
+  Some say: cleanness doesn't matter in vibe coded project.
+  I have yet to see a vibe coded project that is not ridden with hidden bugs / not have constant regressions.
+- Does not do novel / high level architecture / problem breakdown well (e.g. `inversql` example below).
+  But those parts you can do by hand, and even the most novel code base has boilerplates.
+
+#### Verdict
+
+What I said below is still true: that the novel part is the money maker,
+but saving on boilerplate is better for mental and saves times on really low level stuff e.g. refactor.
+This WILL NOT improve with the current gen / test + satisficing architecture and training objective.
+So, my use case is exactly: using it for generating low level stuff where I do high level.
+
+#### Gen / test
+
+LLM generates code in a generate and test (another way of saying brute force approach) way, guided by learned guesses rather than pure brute force.
+
+Since errors compound at each step,
+the attempts needed grow exponentially with the size of the chunk,
+this is inefficient by design.
+
+#### Satisficing
+
+This means good enough.
+
+Since clean code / high level design are optimization problems:
+
+- Clean: least code for maximum flexibility.
+- High level: least code to capture most meaning.
+
+LLM cannot do it due to satisficing and the prohibitive cost of gen / test.
+Bigger chunk: search space grows, model capacity doesn't (with current gen / test process).
+
+And compounding also contributes to inefficiency for large chunks.
+
+This requires **planning**, which humans do over **abstractions**, judging designs against future change.
+LLM planning is _shallow and local_, and the gen / test loop optimizes for passing tests,
+so it does not ensure amazing optimization, just good enough.
 
 ### Note
 
@@ -124,7 +208,7 @@ Even if it generates lots of comments, it's not simple enough because it likes t
 
 Natural langauge is not accurate. Everyone uses their own dialect, each differing a little. Therefore, it doesn't scale across individuals, teams even less (like when a novel is continued by another author, it doesn't feel the same).
 
-It also doesn't really do what you want it to do. Think of it this way: since LLM is a funciton, the complexity of what it does is at best how complicated your command is (it is at best a 1 to 1 function); to do something exactly how you want, you would need to have so many instructions (maybe even more than code), or else LLM is going to follow whatever is in the training data (maybe some terrible random OSS code). Only as accurate as you describe it to be.
+It also doesn't really do what you want it to do. Think of it this way: since LLM is a function / **information system**, the complexity of what it does is at best how complicated your command is (it is at best a 1 to 1 function); to do something exactly how you want, you would need to have so many instructions (maybe even more than code), or else LLM is going to follow whatever is in the training data (maybe some terrible random OSS code). Only as accurate as you describe it to be.
 
 12. Scaling issue
 
@@ -183,7 +267,7 @@ Note: this augments the idea that it is bad at creativity.
 It works only if you know what you are doing,
 or when the task is super simple but have a lot of chores.
 
-This is an information system after all.
+This is an **information system** after all.
 
 e.g. rewriting ebook metadata, lots of chores, but conceptually simple.
 
