@@ -1,4 +1,34 @@
-## LLM
+# LLM
+
+## Fair evaluation
+
+A fair evaluation of LLM below:
+
+LLM's main market seems to be coding, so the evaluation is coding focused.
+
+Pros:
+
+- It makes coding less painful because it doesn't make stupid mistake (e.g. off by 1)
+- It frees up time for you to do something else in the process.
+- Cowork is the killer application, as it couples testing and generation.
+  Chatgpt free + harness is actually enough with the way I use it.
+- It works best when you can supervise every step, and every step is easy.
+  If you keep every chunk it generates simple, it can be good.
+  But if you prompt it and as it to generate a lot of code at once it'll be bad.
+  Because of the **information system** property (search this document for mentions of this term).
+- Great on generating presentations / one off demos.
+
+Cons:
+
+- Does not work without supervision: The code it generates are terrible.
+  Vibe coding is still not viable at a high level. 
+- It doesn't actually speed up in code implemenation compared to myself,
+  though it is less painful and I can do something else in the process.
+- Still doesn't work well on green field projects that are novel.
+- Frontier models are mostly pointless;
+  regardless of how big the models are, vibe coded code will be bad,
+  due to the way agents generate (test until it works, so it's built on patches),
+  and the way agents are trained (average at best).
 
 ### Note
 
@@ -124,7 +154,7 @@ Even if it generates lots of comments, it's not simple enough because it likes t
 
 Natural langauge is not accurate. Everyone uses their own dialect, each differing a little. Therefore, it doesn't scale across individuals, teams even less (like when a novel is continued by another author, it doesn't feel the same).
 
-It also doesn't really do what you want it to do. Think of it this way: since LLM is a funciton, the complexity of what it does is at best how complicated your command is (it is at best a 1 to 1 function); to do something exactly how you want, you would need to have so many instructions (maybe even more than code), or else LLM is going to follow whatever is in the training data (maybe some terrible random OSS code). Only as accurate as you describe it to be.
+It also doesn't really do what you want it to do. Think of it this way: since LLM is a function / **information system**, the complexity of what it does is at best how complicated your command is (it is at best a 1 to 1 function); to do something exactly how you want, you would need to have so many instructions (maybe even more than code), or else LLM is going to follow whatever is in the training data (maybe some terrible random OSS code). Only as accurate as you describe it to be.
 
 12. Scaling issue
 
@@ -183,7 +213,7 @@ Note: this augments the idea that it is bad at creativity.
 It works only if you know what you are doing,
 or when the task is super simple but have a lot of chores.
 
-This is an information system after all.
+This is an **information system** after all.
 
 e.g. rewriting ebook metadata, lots of chores, but conceptually simple.
 
