@@ -69,17 +69,20 @@ Cowork is 85% or more of why I buy Claude, because:
    and tune on phone if I'm not ready to get back to work. **I can relax.**
 2. Unlike e.g. Claude Code, it doesn't use your CPU and hence power.
 
+Relaxing boost my long term productivity.
+
+If I write by hand, it'll run faster, I can develop faster,
+but puts massive mental tax, which translates to long term slowness.
+
 Added benefit is security. It doesn't touch your local system.
 
 #### Vibe
 
-I still think vibe coding has very little value, because vibe coding is opposite of what I do:
+I still think vibe coding has very little value, will beome debt soon,
+because vibe coding is opposite of what I do:
 
 Vibe coding = loose control, runs locally, slow iteration, low quality.
 Mine = tight control, runs in the cloud, fast iteration, high quality.
-
-If I write by hand, it'll run faster, I can develop faster,
-but puts massive mental tax, which translates to long term slowness.
 
 #### Gen / test
 
