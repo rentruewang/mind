@@ -61,6 +61,17 @@ but saving on boilerplate is better for mental and saves times on really low lev
 This WILL NOT improve with the current gen / test + satisficing architecture and training objective.
 So, my use case is exactly: using it for generating low level stuff where I do high level.
 
+#### Cowork
+
+Cowork is 85% or more of why I buy Claude, because:
+
+1. It runs in the cloud. I can be hands off and close laptop when it runs,
+   and tune on phone if I'm not ready to get back to work.
+   I can relax.
+2. Unlike e.g. Claude Code, it doesn't use your CPU and hence power.
+
+Added benefit is security. It doesn't touch your local system.
+
 #### Vibe
 
 I still think vibe coding has very little value, because vibe coding is opposite of what I do:
