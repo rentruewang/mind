@@ -68,7 +68,8 @@ I still think vibe coding has very little value, because vibe coding is opposite
 Vibe coding = loose control, runs locally, slow iteration, low quality.
 Mine = tight control, runs in the cloud, fast iteration, high quality.
 
-If I write by hand, it'll run faster, I can develop faster, but puts massive mental tax.
+If I write by hand, it'll run faster, I can develop faster,
+but puts massive mental tax, which translates to long term slowness.
 
 #### Gen / test
 
