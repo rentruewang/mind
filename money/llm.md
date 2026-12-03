@@ -31,7 +31,7 @@ Pros:
   Because of the **information system** property (search this document for mentions of this term).
 - I use it in a tight way: tight loop where I control every step, tasks are tightly scoped.
   This is cheaper / faster / better (due to reasons below).
-- It makes my work less stressful: as perfectionist, now I don't obsess every detail.
+- It makes my work less stressful: as perfectionist, now I don't obsess over every detail.
   Cowork (cloud vm) is also 85% of the reason I use it: It runs while I relax, laptop off.
 
 Cons:
