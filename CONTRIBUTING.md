@@ -30,9 +30,10 @@ Prefer context managers (in C++ RAII guard) to manage scope-related setups.
 5. Prefer relative imports, but not outside the current module [^4].
 6. Use autoflake, isort, black to format the code, default settings.
 7. `__init__` should use `from .module import *` and modules should define an `__all__`, under the import section.
-8. Try to add type hints as little as you can, while maintaining as high coverage as you can (use LSP).
-9. Prefer 1 word (plural except abbreviations) for the modules to be imported. Imports are long enough.
-10. Using `# section title ====` to mark sections because vscode recognizes it.
+8. Method orders: `TYPE_CHECKING` (hints only), `dcls` fields if any, nested `class`es, `__init__`, `__dunder__` (even custom ones), `normal_methods`, `class_methods`.
+9. Try to add type hints as little as you can, while maintaining as high coverage as you can (use LSP).
+10. Prefer 1 word (plural except abbreviations) for the modules to be imported. Imports are long enough.
+11. Using `# section title ====` to mark sections because vscode recognizes it.
 
 ## C++ code style
 
