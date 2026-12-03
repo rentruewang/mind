@@ -20,9 +20,10 @@ Pros:
 
 - It makes coding less painful (remove frustration) because it doesn't make stupid mistake (e.g. off by 1)
 - It frees up time for you to do something else in the process.
-  Even though I'm faster than gen / test / review loop, the LLM tasks can be done while I relax,
-  which improves long term motivation, honestly my personal bottleneck.
-- Cowork is the killer application, as it couples testing and generation.
+  Even though I'm faster at the LLM workflow of gen / test / review loop,
+  the LLM tasks can be done while I relax (because it runs in cloud),
+  which improves long term motivation, honestly my personal bottleneck (cowork).
+- Cowork is the killer application for me, as it couples testing and generation.
   Chatgpt free + harness is actually enough with the way I use it.
 - It works best when you can supervise every step, and every step is easy.
   If you keep every chunk it generates simple, it can be good.
@@ -30,6 +31,8 @@ Pros:
   Because of the **information system** property (search this document for mentions of this term).
 - I use it in a tight way: tight loop where I control every step, tasks are tightly scoped.
   This is cheaper / faster / better (due to reasons below).
+- It makes my work less stressful: as perfectionist, now I don't obsess every detail.
+  Cowork (cloud vm) is also 85% of the reason I use it: It runs while I relax, laptop off.
 
 Cons:
 
@@ -57,6 +60,11 @@ What I said below is still true: that the novel part is the money maker,
 but saving on boilerplate is better for mental and saves times on really low level stuff e.g. refactor.
 This WILL NOT improve with the current gen / test + satisficing architecture and training objective.
 So, my use case is exactly: using it for generating low level stuff where I do high level.
+
+I still think vibe coding has very little value, because vibe coding is opposite of what I do:
+
+Vibe coding = loose control, runs locally, slow iteration, low quality.
+Mine = tight control, runs in the cloud, fast iteration, high quality.
 
 #### Gen / test
 
