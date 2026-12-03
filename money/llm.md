@@ -61,10 +61,14 @@ but saving on boilerplate is better for mental and saves times on really low lev
 This WILL NOT improve with the current gen / test + satisficing architecture and training objective.
 So, my use case is exactly: using it for generating low level stuff where I do high level.
 
+#### Vibe
+
 I still think vibe coding has very little value, because vibe coding is opposite of what I do:
 
 Vibe coding = loose control, runs locally, slow iteration, low quality.
 Mine = tight control, runs in the cloud, fast iteration, high quality.
+
+If I write by hand, it'll run faster, I can develop faster, but puts massive mental tax.
 
 #### Gen / test
 
