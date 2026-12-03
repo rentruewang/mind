@@ -68,6 +68,7 @@ Cowork is 85% or more of why I buy Claude, because:
 1. It runs in the cloud. I can be hands off and close laptop when it runs,
    and tune on phone if I'm not ready to get back to work. **I can relax.**
 2. Unlike e.g. Claude Code, it doesn't use your CPU (for tests etc) and hence power.
+3. You can often scope better, providing often the only necessary info.
 
 Relaxing boost my long term productivity.
 
