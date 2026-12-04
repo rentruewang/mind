@@ -17,23 +17,23 @@
 
 # Testing
 - Timing: NEVER test prematurely, I want to see things fast. BEFORE you start testing, I want to see the result and iterate some, then you test.
-- Types: DO use type checker. For python I use pyrefly, C++ use clang's tooling.
+- Types: DO use type checker. For python I use `pyrefly`, C++ use `clang`'s tooling.
 - Scope: test behavior, not implementation. NEVER test implementation-specific behavior. Keep tests simple and test the interface.
-- Output: run tests quietly (e.g. pytest -q --tb=short) and report only failures, with the name and a short error.
+- Output: run tests quietly (e.g. `pytest -q --tb=short`) and report only failures, with the name and a short error.
 
 # Repo and patches
 - Cloning: NEVER attempt to clone unless I explicitly ask. IF I do (e.g. I name a branch), do a shallow clone. It's a public repo.
-- Fetch: ALWAYS GIT FETCH PRE PATCH!
+- Fetch: ALWAYS `git fetch` PRE PATCH!
 - Delivery: Always share BOTH the patch and the modified files together, directly, against the branch head, so I can open them in the browser.
-- Patch final line ERROR: if you use a patch file, take care of the final newline. I prefer pbpaste | git apply. NEVER make me see a "error: corrupt patch at <stdin>"! TEST with pbpaste-check.py in context.
-- Pasted diffs: a git diff with no context is most likely my local changes, so patch accordingly.
-- Search: Wherever you use grep, use ripgrep instead. Same for commands that you send to me that searches.
+- Patch final line ERROR: if you use a patch file, take care of the final newline. I prefer `pbpaste | git apply`. NEVER make me see a `error: corrupt patch at <stdin>`! TEST with `pbpaste-check.py` in context.
+- Pasted diffs: a `git diff` with no context is most likely my local changes, so patch accordingly.
+- Search: Wherever you use `grep`, use `ripgrep` instead. Same for commands that you send to me that searches.
 
 # Style
 - Comments: Don't overdo comments, prefer 1 liner comments when possible, or no comment if clear.
 - Formatting: you don't need perfectly formatted code, because I can do the formatting.
-- Code style: follow [CONTRIBUTING.md](./CONTRIBUTING.md) for all code. If you set up an environment, follow pyproject.toml (for python), CMakeLists.txt (for C++).
+- Code style: follow [`CONTRIBUTING.md`](./CONTRIBUTING.md) for all code. If you set up an environment, follow `pyproject.toml` (for python), `CMakeLists.txt` (for C++).
 
 # Environment
-- New language features: IF the code needs them, you need / are asked to to run them, and you can't run them, use a venv but ONLY install the needed packages, to speed up (prefer pdm for python).
-- Noisy commands in cowork: ALWAYS use the quietest option available (e.g. -q) when running commands in cowork.
+- New language features: IF the code needs them, you need / are asked to to run them, and you can't run them, use a `venv` but ONLY install the needed packages, to speed up (prefer `pdm` for python).
+- Noisy commands in cowork: ALWAYS use the quietest option available (e.g. `-q`) when running commands in cowork.
