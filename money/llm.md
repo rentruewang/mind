@@ -20,9 +20,10 @@ Pros:
 
 - It makes coding less painful (remove frustration) because it doesn't make stupid mistake (e.g. off by 1)
 - It frees up time for you to do something else in the process.
-  Even though I'm faster than gen / test / review loop, the LLM tasks can be done while I relax,
-  which improves long term motivation, honestly my personal bottleneck.
-- Cowork is the killer application, as it couples testing and generation.
+  Even though I'm faster at the LLM workflow of gen / test / review loop,
+  the LLM tasks can be done while I relax (because it runs in cloud),
+  which improves long term motivation, honestly my personal bottleneck (cowork).
+- Cowork is the killer application for me, as it couples testing and generation.
   Chatgpt free + harness is actually enough with the way I use it.
 - It works best when you can supervise every step, and every step is easy.
   If you keep every chunk it generates simple, it can be good.
@@ -30,6 +31,8 @@ Pros:
   Because of the **information system** property (search this document for mentions of this term).
 - I use it in a tight way: tight loop where I control every step, tasks are tightly scoped.
   This is cheaper / faster / better (due to reasons below).
+- It makes my work less stressful: as perfectionist, now I don't obsess over every detail.
+  Cowork (cloud vm) is also 85% of the reason I use it: It runs while I relax, laptop off.
 
 Cons:
 
@@ -58,6 +61,41 @@ but saving on boilerplate is better for mental and saves times on really low lev
 This WILL NOT improve with the current gen / test + satisficing architecture and training objective.
 So, my use case is exactly: using it for generating low level stuff where I do high level.
 
+#### Cowork
+
+Cowork is 85% or more of why I buy Claude, because:
+
+1. It runs in the cloud. I can be hands off and close laptop when it runs,
+   and tune on phone if I'm not ready to get back to work. **I can relax.**
+2. Unlike e.g. Claude Code, it doesn't use your CPU (for tests etc) and hence power.
+3. You can often scope better, providing often the only necessary info.
+
+Relaxing boost my long term productivity.
+
+If I write by hand, it'll run faster, I can develop faster,
+but puts massive mental tax, which translates to long term slowness.
+
+Added benefit is security. It doesn't touch your local system.
+
+#### Vibe
+
+I still think vibe coding has very little value, will become tech debt soon,
+because vibe coding is opposite of what I do:
+
+Vibe coding = loose control, runs locally, slow iteration, low quality.
+Token inefficient because of massive search space.
+Not novel because most of it is from LLM (which doesn't generate novel things).
+=> someone else's bad code, bad context, hard to understand.
+=> Incurs tech debt fast, slower and slower generation.
+
+Mine = tight control, runs in the cloud, fast iteration, high quality.
+Token efficient because of small search space.
+Can be novel because I do the architecture.
+=> own code, I have good context, I memorized the design, easy to understand for me.
+=> Minimal tech debt, no slowdown.
+
+I do it in a "fill in the blank" way, so search space small, it's faster / better / cheaper.
+
 #### Gen / test
 
 LLM generates code in a generate and test (another way of saying brute force approach) way, guided by learned guesses rather than pure brute force.
@@ -65,6 +103,14 @@ LLM generates code in a generate and test (another way of saying brute force app
 Since errors compound at each step,
 the attempts needed grow exponentially with the size of the chunk,
 this is inefficient by design.
+
+Due to gen / test where it generates -> fix according to errors in tests:
+It writes implementation defined tests, the only way around is to have tight control.
+
+- Source: You control the code to be very generic / abstract s.t. implementation specific behavior is non existent.
+- Test: You control tests (oracle) to focus on specs and generate the corresponding code.
+
+I do the middle ground: control both and keep the tests simple.
 
 #### Satisficing
 
@@ -127,6 +173,18 @@ Now for more efficient forms of tokens, e.g. math equations, it may not learn as
   3. Finding sloppy and obvious bugs.
   4. Stop it at any part that is not up to spec, those imperfections spiral out of control quickly and will become unreadable.
   5. What you do is similar to what already exists, in your codebase or is common. E.g. a specific design pattern, a refactor.
+
+### Emerging behavior
+
+On a high level (not techinical which is just next token),
+agents seem to be able to reason because:
+
+1. Language encodes human knowledge and reasoning / inference.
+2. LLM "gets" the most common reasoning and try them one by one, by common occurence.
+3. Agent's loop is like a decision step to evaluate whether or not to "backtrack".
+4. The "backtracking" mimicks planning in a limited fashion.
+
+This has a lot of inefficiencies, especially the growing contexts.
 
 ### Why I don't like
 
