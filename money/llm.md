@@ -83,9 +83,11 @@ I still think vibe coding has very little value, will beome debt soon,
 because vibe coding is opposite of what I do:
 
 Vibe coding = loose control, runs locally, slow iteration, low quality.
+Not novel because most of it is from LLM (which doesn't generate novel things).
 => someone else's bad code, bad context, hard to understand.
 
 Mine = tight control, runs in the cloud, fast iteration, high quality.
+Can be novel because I do the architecture.
 => own code, I have good context, I memorized the design, easy to understand for me.
 
 #### Gen / test
