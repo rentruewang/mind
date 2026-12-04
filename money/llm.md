@@ -158,6 +158,17 @@ Now for more efficient forms of tokens, e.g. math equations, it may not learn as
   4. Stop it at any part that is not up to spec, those imperfections spiral out of control quickly and will become unreadable.
   5. What you do is similar to what already exists, in your codebase or is common. E.g. a specific design pattern, a refactor.
 
+### Emerging behavior
+
+On a high level (not techinical which is just next token),
+agents seem to be able to reason because:
+
+1. Language encodes human knowledge and reasoning / inference.
+2. LLM "gets" the most common reasoning and try them one by one, by common occurence.
+3. Agent's loop is like a decision step to evaluate whether or not to "backtrack".
+
+This has a lot of inefficiencies, especially the growing contexts.
+
 ### Why I don't like
 
 1. Use in B2C?
