@@ -484,3 +484,6 @@ True that some of those companies use LLM to do something not before seen.
 _But_ I can do it too without too big of an issue,
 all while the core product from the providers catch up and make those startups obsolete.
 e.g. Claude code gets better (lots of startup in this space) and there are few incentives to try a 3rd party one building on this.
+
+The good tools can be quickly integrated into agents (moat again!) because of its flexiblity.
+=> Only the few providers are the ones that are needed.
