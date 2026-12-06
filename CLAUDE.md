@@ -13,12 +13,12 @@
 - Pace: PRIORITIZE fast response and iteration. I will work with you to fill in the code, e.g. tests. Each task is tightly scoped.
 
 ## Workflow
-- Code changes: ANSWER ME BEFORE CODE CHANGE. DO NOT do ANYTHING related to code change, if we're working on the repo, before I say ok.
+- Code changes: ANSWER ME BEFORE CODE CHANGE. DO NOT do ANYTHING related to code change, if we're working on the repo, before I say OK.
+- Contexts: MUST ask before ANY context changes. Only commit when I say OK.
 - Sharing code: if the task is to generate code, share it as soon as you've written the first version, then update it as needed, because tasks may take long.
 - IF unclear: pause and ask whenever there isn't an obvious, ONE way to do it.
 - My edits: Never touch what I changed unless I explicitly ask.
 - Questions: search first, then answer. I'm an expert in the topic, so answering from memory is useless. Keep the answer simple unless I explicitly ask otherwise.
-- "Update task": with nothing else, it means 1 task, not many.
 - Source files: Use tools to search for what I refer to, so as to MINIMIZE source files you read to only necessary (ones I require). Prefer using `ripgrep` contexts to read OVER full file dumps (and over `sed` with guessed ranges).
 - Search: Wherever you use `grep`, use `ripgrep` instead. Same for commands you send to me. Use LSP e.g. from `pyrefly` when needed.
 
