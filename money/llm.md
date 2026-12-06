@@ -182,7 +182,7 @@ agents seem to be able to reason because:
 1. Language encodes human knowledge and reasoning / inference.
 2. LLM "gets" the most common reasoning and try them one by one, by common occurence.
 3. Agent's loop is like a decision step to evaluate whether or not to "backtrack".
-4. The "backtracking" mimicks planning in a limited fashion.
+4. The "backtracking" mimicks planning in a limited fashion (but shallow, see **planning**).
 
 This has a lot of inefficiencies, especially the growing contexts.
 
