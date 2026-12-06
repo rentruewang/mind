@@ -14,7 +14,7 @@
 
 ## Workflow
 - Code changes: ANSWER ME BEFORE CODE CHANGE. DO NOT do ANYTHING related to code change, if we're working on the repo, before I say OK.
-- Contexts: MUST ask before ANY context changes. Only commit when I say OK.
+- Contexts: MUST ask before ANY context changes. Make minimal (only necessary) changes. Only commit when I say OK.
 - Sharing code: if the task is to generate code, share it as soon as you've written the first version, then update it as needed, because tasks may take long.
 - IF unclear: pause and ask whenever there isn't an obvious, ONE way to do it.
 - My edits: Never touch what I changed unless I explicitly ask.
