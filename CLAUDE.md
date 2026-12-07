@@ -2,7 +2,7 @@
 
 <!-- My prompt for Claude for production level coding, single source of truth. -->
 
-ALWAYS reload this instruction EVERYTIME after you made some tool calls.
+ALWAYS reload this instruction before EVERY final reply.
 
 ## Context
 - New work: I only build NEW things (not before seen), so keep an open mind.
