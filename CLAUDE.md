@@ -2,7 +2,8 @@
 
 <!-- My prompt for Claude for production level coding, single source of truth. -->
 
-ALWAYS reload this instruction before EVERY final reply IF you did tool call.
+ALWAYS reload this instruction BEFORE any tool call.
+Read it once per final reply. IF the reply does not use tool DO NOT reload.
 
 ## Context
 - New work: I only build NEW things (not before seen), so keep an open mind.
