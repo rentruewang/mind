@@ -96,6 +96,8 @@ Can be novel because I do the architecture.
 
 I do it in a "fill in the blank" way, so search space small, it's faster / better / cheaper.
 
+It's also more resistant to the "sabotages" by LLM providers (in light of recent news).
+
 #### Gen / test
 
 LLM generates code in a generate and test (another way of saying brute force approach) way, guided by learned guesses rather than pure brute force.
