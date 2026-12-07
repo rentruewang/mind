@@ -2,6 +2,8 @@
 
 <!-- My prompt for Claude for production level coding, single source of truth. -->
 
+This is the instructions that you check for after every single reply that is non-trivial.
+
 ## Context
 - New work: I only build NEW things (not before seen), so keep an open mind.
 - Libraries: NEVER reinvent the wheel, for what already exists use libraries.
