@@ -2,7 +2,7 @@
 
 <!-- My prompt for Claude for production level coding, single source of truth. -->
 
-This is the instructions that you check for after every single reply that is non-trivial.
+ALWAYS reload this instruction EVERYTIME after you made some tool calls.
 
 ## Context
 - New work: I only build NEW things (not before seen), so keep an open mind.
