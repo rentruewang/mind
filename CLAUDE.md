@@ -50,5 +50,5 @@ Before the first tool call that follows any message you write (final reply or pr
 
 ## Running code
 - Missing features/packages: if you must run code the environment can't, use a venv with only the needed packages (speed). Prefer `pdm` for Python.
-- Noisy commands: always use the quietest option (`-q` etc.); faster to parse, fewer tokens.
+- Noisy commands: always use the quietest option (`-q` etc.); faster to parse, fewer tokens, faster iterations.
 - Failed commands: show me the command; I may run it locally (permissions/env differ).
