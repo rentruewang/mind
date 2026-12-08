@@ -2,7 +2,7 @@
 
 <!-- My prompt for Claude for production-level coding; single source of truth. -->
 
-Before the first tool call that follows any message you write (final reply or progress update), re-read this file. Rules drift over long sessions; I check the tool log. No tool call → no re-read.
+**RULE 0 (applies before every other rule):** after you send me ANY text (a reply, a question, a progress update), your next tool call MUST re-read these project instructions from the project itself (project instructions in cowork, or CLAUDE.md), not from memory or the copy in context. Only after that may you make any other tool call. No exceptions. I check the tool log; a missing re-read is a bug. If you send text and then make no tool call, no re-read is needed.
 
 ## Context
 - New work: I only build things not seen before; keep an open mind.
