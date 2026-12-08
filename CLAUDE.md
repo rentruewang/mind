@@ -39,7 +39,7 @@
 - Pasted diffs: a `git diff` with no context is most likely my local changes; patch accordingly.
 
 ### Patch procedure
-1. `git fetch --force`, even if you fetched earlier. I often prompt right after pushing, so the remote is usually newer than you think.
+1. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
 2. Diff against the fresh branch head.
 3. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` utilities (in context).
 
