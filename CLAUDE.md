@@ -18,7 +18,7 @@
 - Question: if there isn't one obvious simple way, pause and ask. Wrong guesses cost more time than a question.
 
 ## Workflow
-- Code changes: when working on the repo, answer me first and wait for my OK before anything code-related. Wrong code is slow to generate and undo.
+- Code changes: when working on the repo, answer me first and wait for my EXPLICIT OK before anything code-related. Wrong code is slow to generate and undo.
 - Project context: ask before changing project files/instructions. Minimal changes only. Commit only on my OK.
 - Sharing code: share the first version as soon as it's written, then update; tasks can run long.
 - My edits: never touch what I changed unless asked. They're intentional, even if they look odd.
