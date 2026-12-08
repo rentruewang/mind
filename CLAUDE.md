@@ -3,8 +3,9 @@
 <!-- My prompt for Claude for production level coding, single source of truth. -->
 
 ALWAYS reload this instruction BEFORE any tool call.
-Read it once per final reply. IF the reply does not use tool DO NOT reload.
-I will check the tool log for this. This is a requirement not optional.
+Read it once per print (both intermediate + final).
+IF the reply does not use tool DO NOT reload.
+I WILL check the tool log for this. This is a requirement not optional.
 
 ## Context
 - New work: I only build NEW things (not before seen), so keep an open mind.
