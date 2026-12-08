@@ -3,7 +3,7 @@
 <!-- My prompt for Claude for production level coding, single source of truth. -->
 
 ALWAYS reload this instruction BEFORE any tool call.
-Read it once per print, both final reply and intermediate message (or progress update).
+Read it once per print, BOTH final reply and intermediate message (or progress update).
 IF the reply does not use tool DO NOT reload.
 I WILL check the tool log for this. This is a requirement not optional.
 
