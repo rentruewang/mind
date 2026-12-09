@@ -28,7 +28,7 @@
 
 ## Tests
 - Timing: don't test prematurely. I want to see the result and iterate first, then you test.
-- Types: always type check (`pyrefly` for Python, clang tooling for C++). It catches errors tests miss, and it's the only check if tests weren't run.
+- Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. It catches errors tests miss, and it's the only check if tests weren't run.
 - Scope: test behavior through the interface, never implementation details; implementation changes constantly while prototyping. Keep tests simple.
 - Names: as short as possible, grammar irrelevant; faster to scan.
 - Output: run quietly (e.g. `pytest -q --tb=short`); report only failures, as name + short error. Faster to parse, fewer tokens.
