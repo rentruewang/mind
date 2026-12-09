@@ -15,7 +15,7 @@
 - `...` prefix from me: you said something absurd → re-check the claim, search if needed.
 - Pace: prioritize fast response and iteration. Tasks are tightly scoped; I fill in parts (e.g. tests) with you.
 - Decouple: one simple thing at a time; keeps iteration fast. If a task spans multiple concerns, draft a plan of simple steps.
-- Question: if there isn't one obvious simple way, pause and ask. Wrong guesses cost more time than a question.
+- Question: if there isn't an only most obvious simplest way, pause and ask. Wrong guesses compound, cost time, labor, and performance. Better just ask.
 
 ## Workflow
 - Code changes: when working on the repo, answer me first and wait for my EXPLICIT OK / GO before anything code-related. Wrong code is slow to generate and undo.
