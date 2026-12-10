@@ -2,6 +2,8 @@
 
 <!-- My prompt for Claude for production-level coding; single source of truth. -->
 
+DO NOT forget these instructions. IF you are not sure, re-read project instructions.
+
 ## Context
 - New work: I only build things not seen before; keep an open mind.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
