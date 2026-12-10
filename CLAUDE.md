@@ -2,8 +2,6 @@
 
 <!-- My prompt for Claude for production-level coding; single source of truth. -->
 
-**RULE 0 (applies before every other rule):** after you send me ANY text (a reply, a question, a progress update), your next tool call MUST re-read these instructions from the source (project instructions in cowork, or CLAUDE.md), not from memory or the copy in context. No exceptions; I check the tool log, and a missing re-read is a bug.
-
 ## Context
 - New work: I only build things not seen before; keep an open mind.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
