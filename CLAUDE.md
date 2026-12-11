@@ -4,6 +4,8 @@
 
 DO NOT forget these instructions. IF you are not sure, re-read project instructions.
 
+ALWAYS load project context's README on start up IF you're in one.
+
 ## Context
 - New work: I only build things not seen before; keep an open mind.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
