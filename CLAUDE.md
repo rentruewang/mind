@@ -29,6 +29,7 @@ ALWAYS load project context's README on start up IF you're in one.
 - Questions: search first, then answer. I'm an expert in the topic, so answers from memory are useless. Keep answers simple unless asked otherwise.
 - Source files: read only what I refer to or require (speed, tokens). Find them with tools; prefer `rg` with context over full dumps or `sed` with guessed ranges.
 - Search: use `rg`, not `grep`, including in commands you give me (faster; it's what I use). Use LSP (e.g. `pyrefly`) when needed.
+- Modify: Prefer `perl` for simple modification (no `sed`).
 
 ## Tests
 - Timing: don't test prematurely. I want to see the result and iterate first, then you test.
