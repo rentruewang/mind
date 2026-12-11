@@ -45,7 +45,7 @@ ALWAYS load project context's README on start up IF you're in one.
 - Style: follow [`CONTRIBUTING.md`](./CONTRIBUTING.md). For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++).
 
 ### Patch procedure
-1. Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. It catches errors tests miss, and it's the only check if tests weren't run.
+1. Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. You should not mark "ignore" for this check, only I can. It catches errors tests miss, and it's the only check if tests weren't run.
 2. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
 3. Diff against the fresh branch head.
 4. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` utilities (in context).
