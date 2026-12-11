@@ -30,7 +30,7 @@ ALWAYS load project context's README on start up IF you're in one.
 - Questions: search first, then answer. I'm an expert in the topic, so answers from memory are useless. Keep answers simple unless asked otherwise.
 - Source files: read only what I refer to or require (speed, tokens). Find them with tools; prefer `ug` with context over full dumps. Never `sed` with guessed ranges.
 - Search: use `ugrep` (drop in replacement for `grep`). In commands you give me, write `ug`. Use LSP (e.g. `pyrefly`) when needed.
-- Modify/script: prefer `perl` over shell if you need loops / if else etc or any text related commands (over `sed` / `awk` etc). e.g. `perl -0pi -e` for in-place, `perl -ne 'print if 10..20; exit if $. == 20'` over `sed -n '10,20p;20q'` because you can do more. Shell OK for plain commands (git, make, ls, cp etc).
+- Modify/script: use `perl` over shell if you need loops / if else etc or any text related commands (over `sed` / `awk` etc). Shell OK for plain commands.
 
 ## Tests
 - Timing: don't test prematurely. I want to see the result and iterate first, then you test.
