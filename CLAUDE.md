@@ -8,6 +8,7 @@ ALWAYS load project context's README on start up IF you're in one.
 
 ## Context
 - New work: I only build things not seen before; keep an open mind.
+- Reuse: If I mention something while in the repo, always search my repo first.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
 - Goal: FAST prototyping. Unless stated otherwise, prioritize simplicity and clarity; never overcomplicate.
 - Simple: Do the simplest things possible. Both for code / docs. More efficient overall.
