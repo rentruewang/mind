@@ -35,6 +35,7 @@ Prefer context managers (in C++ RAII guard) to manage scope-related setups.
 10. Try to add type hints as little as you can, while maintaining as high coverage as you can (use LSP).
 11. Prefer 1 word (plural except abbreviations) for the modules to be imported. Imports are long enough.
 12. Using `# section title ====` to mark sections because vscode recognizes it.
+13. Doc header should be short (prefer 1 line). More goes into the folder's `README.md`.
 
 ## C++ code style
 

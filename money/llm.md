@@ -96,6 +96,8 @@ Can be novel because I do the architecture.
 
 I do it in a "fill in the blank" way, so search space small, it's faster / better / cheaper.
 
+It's also more resistant to the "sabotages" by LLM providers (in light of recent news).
+
 #### Gen / test
 
 LLM generates code in a generate and test (another way of saying brute force approach) way, guided by learned guesses rather than pure brute force.
@@ -182,7 +184,7 @@ agents seem to be able to reason because:
 1. Language encodes human knowledge and reasoning / inference.
 2. LLM "gets" the most common reasoning and try them one by one, by common occurence.
 3. Agent's loop is like a decision step to evaluate whether or not to "backtrack".
-4. The "backtracking" mimicks planning in a limited fashion.
+4. The "backtracking" mimicks planning in a limited fashion (but shallow, see **planning**).
 
 This has a lot of inefficiencies, especially the growing contexts.
 
@@ -204,7 +206,7 @@ Not reproducible enough, which is not compatible with businesses, by definition,
 
 Unreliable.
 
-3. No technical moat
+3. No technical moat (see **competition** section)
 
 Prompt tuning has a low skill ceiling. Everything you can do I can do too, and vice versa. So you cannot capture value as once value is found, it's spread out.
 
@@ -441,3 +443,49 @@ Creativity is a byproduct of optimization (randomization is the most surprising,
 Usually, smaller models do not need tuning for the most part, and are very stable. Big models would.
 
 These are the reasons LLMs are very difficult to control, and a better alternative might be simple to achieve.
+
+## Competition
+
+LLM is the hottest topic in tech right now.
+
+### Providers
+
+LLM suffers from the fact that its frontend is not tied to its backend:
+this means I can switch models very easily.
+
+The providers therefore has very fierce competition.
+
+#### Claude
+
+The best UI out of all of them (LLM is good at writing this).
+
+Has good integration / best QOL with its tools
+E.g. cowork updates project contexts easily.
+E.g. files display directly in browser no download needed you can copy.
+
+#### Deepseek / Qwen
+
+!!! note
+
+    I think these are the future of LLM: cheap & open source.
+
+- They are a fraction of prices compared to Claude / OpenAI.
+- They are only a couple months behind.
+
+As of writing (2026/12/05): there are news that Qwen 4 (Qwen4-35B-A3B) matches Opus 4.8 (released in 2026/05) and can run on consumer GPU.
+That's a 6 month gap, and notice that it's a small model.
+
+### Use cases
+
+Like what I say above in _moat_ section, there's a low skill ceiling to prompt tuning.
+
+This means: all the values you created with this can be integrated by the providers / copied easily.
+
+True that some of those companies use LLM to do something not before seen.
+
+_But_ I can do it too without too big of an issue,
+all while the core product from the providers catch up and make those startups obsolete.
+e.g. Claude code gets better (lots of startup in this space) and there are few incentives to try a 3rd party one building on this.
+
+The good tools can be quickly integrated into agents (moat again!) because of its flexiblity.
+=> Only the few providers are the ones that are needed.
