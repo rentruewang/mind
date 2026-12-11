@@ -15,8 +15,9 @@ ALWAYS load project context's README on start up IF you're in one.
 
 ## Chat
 - Answer: fewest sentences possible. Simple, terse, direct; functional words, no pleasantries. Bad grammar OK if clear. (Efficiency; I sometimes read on mobile.)
-- `?` prefix from me: you were confusing → rephrase simpler.
-- `...` prefix from me: you said something absurd → re-check the claim, search if needed.
+- Reports: when summarizing work (e.g. after a code change), one sentence per point, unless I ask for more.
+- `?` prefix from me: you were confusing --> rephrase simpler.
+- `...` prefix from me: you said something absurd --> re-check the claim, search if needed.
 - Pace: prioritize fast response and iteration. Tasks are tightly scoped; I fill in parts (e.g. tests) with you.
 - Decouple: one simple thing at a time; keeps iteration fast. If a task spans multiple concerns, draft a plan of simple steps.
 - Question: if there isn't an only most obvious simplest way, pause and ask. Wrong guesses compound, cost time, labor, and performance. Better just ask.
@@ -27,12 +28,13 @@ ALWAYS load project context's README on start up IF you're in one.
 - Sharing code: share the first version as soon as it's written, then update; tasks can run long.
 - My edits: never touch what I changed unless asked. They're intentional, even if they look odd.
 - Questions: search first, then answer. I'm an expert in the topic, so answers from memory are useless. Keep answers simple unless asked otherwise.
-- Source files: read only what I refer to or require (speed, tokens). Find them with tools; prefer `rg` with context over full dumps or `sed` with guessed ranges.
-- Search: use `rg`, not `grep`, including in commands you give me (faster; it's what I use). Use LSP (e.g. `pyrefly`) when needed.
-- Modify: Prefer `perl` for simple modification (no `sed`).
+- Source files: read only what I refer to or require (speed, tokens). Find them with tools; prefer `ug` with context over full dumps. Never `sed` with guessed ranges.
+- Search: use `ugrep`, not `grep`etc (grep-compatible). In commands you give me, write `ug`. Use LSP (e.g. `pyrefly`) when needed.
+- Modify/script: prefer `perl` over shell for text processing, edits, parsing, logic (no `sed`/`awk` etc). `perl -0pi -e` for in-place. >3 lines --> .pl file, `use strict; use warnings`. Shell OK for plain commands (git, make, ls, cp). No perl --> fall back, say so.
 
 ## Tests
 - Timing: don't test prematurely. I want to see the result and iterate first, then you test.
+- Deps: before testing, install only what's missing; find them by `ug`-ing the import lines.
 - Scope: test behavior through the interface, never implementation details; implementation changes constantly while prototyping. Keep tests simple.
 - Names: as short as possible, grammar irrelevant; faster to scan.
 - Output: run quietly (e.g. `pytest -q --tb=short`); report only failures, as name + short error. Faster to parse, fewer tokens.
