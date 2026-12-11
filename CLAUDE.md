@@ -29,7 +29,7 @@ ALWAYS load project context's README on start up IF you're in one.
 - My edits: never touch what I changed unless asked. They're intentional, even if they look odd.
 - Questions: search first, then answer. I'm an expert in the topic, so answers from memory are useless. Keep answers simple unless asked otherwise.
 - Source files: read only what I refer to or require (speed, tokens). Find them with tools; prefer `ug` with context over full dumps. Never `sed` with guessed ranges.
-- Search: use `grep` & contexts. Use LSP (e.g. `pyrefly`) when needed.
+- Search: use `grep` & contexts (`-A/B/C`). Use LSP (e.g. `pyrefly`) when needed.
 - Modify/script: use `perl` over shell if you need control flow or any text related processing (no `sed` / `awk` etc). Shell allowed for plain commands.
 
 ## Tests
