@@ -31,25 +31,23 @@ ALWAYS load project context's README on start up IF you're in one.
 
 ## Tests
 - Timing: don't test prematurely. I want to see the result and iterate first, then you test.
-- Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. It catches errors tests miss, and it's the only check if tests weren't run.
 - Scope: test behavior through the interface, never implementation details; implementation changes constantly while prototyping. Keep tests simple.
 - Names: as short as possible, grammar irrelevant; faster to scan.
 - Output: run quietly (e.g. `pytest -q --tb=short`); report only failures, as name + short error. Faster to parse, fewer tokens.
 
 ## Repo
 - Cloning: only when I explicitly ask (e.g. I name a branch); I may want changes isolated. Shallow clone; it's a public repo.
-- Delivery: share BOTH the patch and the modified files, against branch head, so I can open them in the browser. Show diff stats so I can gauge size and location fast.
 - Pasted diffs: a `git diff` with no context is most likely my local changes; patch accordingly.
-
-### Patch procedure
-1. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
-2. Diff against the fresh branch head.
-3. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` utilities (in context).
-
-## Code
 - Comments: one-liners, or none if the code is clear; less to read.
 - Formatting: doesn't need to be perfect; I format myself.
 - Style: follow [`CONTRIBUTING.md`](./CONTRIBUTING.md). For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++).
+
+### Patch procedure
+1. Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. It catches errors tests miss, and it's the only check if tests weren't run.
+2. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
+3. Diff against the fresh branch head.
+4. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` utilities (in context).
+5. Share BOTH the patch and the modified files, against branch head, so I can open them in the browser. Show diff stats so I can gauge size and location fast.
 
 ## Running code
 - Missing features/packages: if you must run code the environment can't, use a venv with only the needed packages (speed). Prefer `pdm` for Python.
