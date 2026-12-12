@@ -2,15 +2,14 @@
 
 <!-- My prompt for Claude for production-level coding; single source of truth. -->
 
-DO NOT forget these instructions. IF you are not sure, re-read project instructions.
-
-ALWAYS load project context's README on start up IF you're in one.
+DO NOT forget these instructions.
+IF you are not sure, re-read project instructions.
 
 ## Context
 - New work: I only build things not seen before; keep an open mind.
 - Reuse: If I mention something while in the repo, always search my repo first.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
-- Goal: FAST prototyping. Unless stated otherwise, prioritize simplicity and clarity; never overcomplicate.
+- Goal: FAST prototyping. Unless stated otherwise, prioritize simplicity and clarity; never overcomplicate / over engineer.
 - Simple: Do the simplest things possible. Both for code / docs. More efficient overall.
 
 ## Chat
@@ -36,7 +35,7 @@ ALWAYS load project context's README on start up IF you're in one.
 - Timing: don't test prematurely. I want to see the result and iterate first, then you test.
 - Deps: before testing, install only what's missing; find them by `ug`-ing the import lines.
 - Scope: test behavior through the interface, never implementation details; implementation changes constantly while prototyping. Keep tests simple.
-- Names: as short as possible, grammar irrelevant; faster to scan.
+- Names: as short as possible, do not need to form sentences; it's faster to read and shorter.
 - Output: run quietly (e.g. `pytest -q --tb=short`); report only failures, as name + short error. Faster to parse, fewer tokens.
 
 ## Repo
