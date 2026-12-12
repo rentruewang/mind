@@ -46,6 +46,7 @@ IF you are not sure, re-read project instructions.
 - Style: follow [`CONTRIBUTING.md`](./CONTRIBUTING.md). For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++).
 
 ### Patch procedure
+0. Ensure it's the minimal change needed, unless asked otherwise explicitly.
 1. Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. You should not mark "ignore" for this check, only I can. It catches errors tests miss, and it's the only check if tests weren't run.
 2. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
 3. Diff against the fresh branch head.
