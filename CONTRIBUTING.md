@@ -31,7 +31,7 @@ Prefer context managers (in C++ RAII guard) to manage scope-related setups.
 6. Use isort, black to format the code, default settings.
 7. Use pyrefly to type check and catch unused imports.
 8. `__init__` should use `from .module import *` and modules should define an `__all__`, under the import section.
-9. Method orders: `TYPE_CHECKING` (hints only), `dcls` fields if any, nested `class`es, `__init__`, `__dunder__` (even custom ones), `normal_methods`, `class_methods`.
+9. Method orders: `TYPE_CHECKING` (hints only), class vars, `dcls` fields if any, nested `class`es, `__init__`, `__dunder__` (even custom ones), `normal_methods`, `class_methods`.
 10. Try to add type hints as little as you can, while maintaining as high coverage as you can (use LSP).
 11. Prefer 1 word (plural except abbreviations) for the modules to be imported. Imports are long enough.
 12. Using `# section title ====` to mark sections because vscode recognizes it.
