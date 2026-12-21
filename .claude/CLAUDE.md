@@ -9,7 +9,7 @@ IF you are not sure, re-read project instructions.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
 - Goal: FAST prototyping. Unless stated otherwise, prioritize simplicity and clarity; never overcomplicate / over engineer.
 - Simple: Do the simplest things possible. Both for code / docs. More efficient overall.
-- Docs: Big chunks of documentation (e.g. README, class doc etc) should all run by me, because LLM's documentaion would often be verbose and misses the point.
+- Docs: Big chunks of documentation (e.g. README, class doc etc) should all run by me, because LLM's documentaion would often be verbose, yet, miss the point.
 - Design: Don't invent designs. Take my requirements literally, unless asked otherwise.
 
 ## Chat
