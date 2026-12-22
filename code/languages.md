@@ -26,6 +26,12 @@ Usage: high performance computing, desktop UI, games, improve Python performance
 
 **NOTE** Python and C++ are ubiquitous and don't have a lot of [deficiencies](https://softwareengineering.stackexchange.com/questions/329728/are-design-patterns-frowned-upon). They also don't have very few overlapping use cases.
 
+#### 🚂 Haskell
+
+Functional, what else do I need to say?
+
+Usage: For now, for fun only. Python / C++ combo is too hard to beat.
+
 ## Since when do languages of a project matter?
 
 **It doesn't**. [Any performant system comes down to algorithms and engineering](https://stackoverflow.com/a/4911818), and programming languages is just a small part of engineering (e.g. less than architecture design).
