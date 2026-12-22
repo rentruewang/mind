@@ -42,11 +42,11 @@ IF you are not sure, re-read project instructions.
 - Pasted diffs: a `git diff` with no context is most likely my local changes; patch accordingly.
 - Comments: one-liners, or none if the code is clear; less to read.
 - Formatting: doesn't need to be perfect; I format myself.
-- Style: must follow [`CONTRIBUTING.md`](./CONTRIBUTING.md), no exceptions. For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++).
+- Style: must follow [`CONTRIBUTING.md`](./CONTRIBUTING.md), no exceptions. For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++) or `.cabal` (Haskell).
 
 ### Patch procedure
 0. Ensure it's the minimum change needed, unless asked otherwise explicitly.
-1. Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. You should not mark "ignore" for this check, only I can. It catches errors tests miss, and it's the only check if tests weren't run.
+1. Types: always type check (`pyrefly` for Python, clang tooling for C++, cabal for Haskell) if you send patch. You should not mark "ignore" for this check, only I can. It catches errors tests miss, and it's the only check if tests weren't run.
 2. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
 3. Diff against the fresh branch head.
 4. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` utilities (in context).
