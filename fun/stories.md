@@ -6,7 +6,8 @@ Here we focus on fantasies, mostly on books / longer stories.
 
 On the eve of turning 28,
 I have more or less quit (serious) reading,
-so I won't be updating this anymore.
+so I won't be updating this (frequently) anymore.
+Will only update when I have some realizations.
 
 I only read non-serious work like movies / light novel now, for stress relief.
 
@@ -159,7 +160,7 @@ For a single plot line, event system + filtering (how many details e.g. only rec
 
 ### Connections
 
-Clues are cross component link.
+Clues are cross component (long range, weakly connected) link.
 
 2 types of connections: spatial (across people) vs temporal (time, sequential)
 
@@ -172,6 +173,24 @@ Multiple threads from a single POV is possible, because each "thread" is caused 
 Of course that is if it is tracable. Sometimes author simply had a mind change and retrospectively added settings, which doesn't count.
 
 This is a different metric from how "long" / "deep" the thread is, which is quantified by the new "state" (irreversible state change) the thread is in.
+
+#### Types of threads
+
+Both expand the world size. Both make the world more complicated. Both test memory.
+
+But true multithreading is the one that makes it truely unpredictable.
+
+1. Threads affecting each other.
+
+True multi-threaded. Can only be simulated sequentially because each event can affect each other. World size scale by binomial coefficient `C(n, k)` (interleaving).
+
+2. Threads not affecting each other.
+
+Fake multi-threaded. Can be simulated in parallel (fork). World size scale linearly.
+
+E.g. Expanding a fantasy world with parallel set of people.
+
+E.g. Slice of life: events can be recurring but no **irreversible** state change happens. Stories interleave with self.
 
 #### Spacial connections: Connected characters.
 
