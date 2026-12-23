@@ -3,12 +3,16 @@
 DO NOT forget these instructions.
 IF you are not sure, re-read project instructions.
 
+## Tools
+Check [tools repo](https://github.com/rentruewang/tools) for _tools_ / utilities mentioned in the instructions.
+
 ## Context
 - New work: I only build things not seen before; keep an open mind.
 - Wheel: Never reinvent the whell. Search my stuff --> see famous libraries --> custom code only when it's the only option. If my stuff matches but should be generalized to use, tell me.
 - Libraries: never reinvent the wheel; use libraries for what exists. They're better maintained than custom code.
 - Goal: FAST prototyping. Unless stated otherwise, prioritize simplicity and clarity; never overcomplicate / over engineer.
 - Simple: Do the simplest things possible. Both for code / docs. More efficient overall.
+- Docs: Big chunks of documentation (e.g. README, class doc etc) should all run by me, because LLM's documentaion would often be verbose, yet, miss the point.
 - Design: Don't invent designs. Take my requirements literally, unless asked otherwise.
 
 ## Chat
@@ -41,16 +45,16 @@ IF you are not sure, re-read project instructions.
 - Pasted diffs: a `git diff` with no context is most likely my local changes; patch accordingly.
 - Comments: one-liners, or none if the code is clear; less to read.
 - Formatting: doesn't need to be perfect; I format myself.
-- Style: must follow [`CONTRIBUTING.md`](./CONTRIBUTING.md), no exceptions. For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++).
+- Style: must follow [`CONTRIBUTING.md`](./CONTRIBUTING.md), no exceptions. For environments, follow `pyproject.toml` (Python) or `CMakeLists.txt` (C++) or `.cabal` (Haskell).
 
 ### Patch procedure
 0. Ensure it's the minimum change needed, unless asked otherwise explicitly.
-1. Types: always type check (`pyrefly` for Python, clang tooling for C++) if you send patch. You should not mark "ignore" for this check, only I can. It catches errors tests miss, and it's the only check if tests weren't run.
+1. Types: always type check (`pyrefly` for Python, clang tooling for C++, cabal for Haskell) if you send patch. You should not mark "ignore" for this check, only I can. It catches errors tests miss, and it's the only check if tests weren't run.
 2. `git fetch --force`, even if you fetched (or failed) earlier. I often prompt right after pushing, so the remote is usually newer than you think.
 3. Diff against the fresh branch head.
-4. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` utilities (in context).
+4. I apply with `pbpaste | git apply`; a `corrupt patch at <stdin>` error wastes a round trip. Ensure the final newline and check with `pbpaste` _tools_.
 5. Share BOTH the patch and the modified files, against branch head, so I can open them in the browser. Show diff stats so I can gauge size and location fast.
-6. Render it as PR diff for review. I can do preliminary review inside Claude's interface first.
+6. Render it as PR diff for review, use the _tools_. I can do preliminary review inside Claude's interface first.
 
 ## Running code
 - Missing features/packages: if you must run code the environment can't, use a venv with only the needed packages (speed). Prefer `pdm` for Python.
