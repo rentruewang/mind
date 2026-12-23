@@ -55,6 +55,12 @@ Avoid initializing multiple variables on the same line unless they are trivial i
 12. Use `.hpp` `.cpp` for files names, when possible.
 13. Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
 
+## LLM
+
+If you are LLM, follow [this repo's instructions](https://github.com/rentruewang/claude/tree/main/CLAUDE.md)
+
+## Footnotes
+
 [^1]: E.g. some libraries have a lot of functionalities (e.g. `torch`), it's common to do `from torch import nn, optim...`. `import as` would result in many lines.
 
 [^2]: Example: Always `from our.module import func, Class`, not `module.func, module.Class`. This reduces clutter, ensure no duplicae names on 1st party objects, and is more in line with my C++ style.
