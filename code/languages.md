@@ -26,11 +26,11 @@ Usage: high performance computing, desktop UI, games, improve Python performance
 
 **NOTE** Python and C++ are ubiquitous and don't have a lot of [deficiencies](https://softwareengineering.stackexchange.com/questions/329728/are-design-patterns-frowned-upon). They also don't have very few overlapping use cases.
 
-#### 🚂 Haskell
+#### 🐫 OCaml
 
-Functional, what else do I need to say?
+Functional, but practical. Good trade off of fast and high level.
 
-Usage: For now, for fun only. Python / C++ combo is too hard to beat.
+Usage: For fun. Trading systems. For agents to write (purity is encouraged even if not enforced).
 
 ## Since when do languages of a project matter?
 

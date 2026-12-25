@@ -53,7 +53,8 @@ Avoid initializing multiple variables on the same line unless they are trivial i
 10. Try avoiding polluting the global namespace (`using` statements).
 11. If there is a collision e.g. between `std` and ours, only do `using` on ours.
 12. Use `.hpp` `.cpp` for files names, when possible.
-13. Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
+13. Prefer usages of contracts whenver applicable, to avoid long template errors.
+14. Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
 
 ## LLM
 
