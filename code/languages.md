@@ -30,7 +30,7 @@ Usage: high performance computing, desktop UI, games, improve Python performance
 
 Functional, but practical. Good trade off of fast and high level.
 
-Usage: For fun. Trading systems. For agents to write (purity is encouraged even if not enforced).
+Usage: For fun. Trading systems. For agents to write (fast compile, purity is encouraged even if not enforced).
 
 ## Since when do languages of a project matter?
 
