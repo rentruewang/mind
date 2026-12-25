@@ -28,7 +28,7 @@ Usage: high performance computing, desktop UI, games, improve Python performance
 
 #### 🐫 OCaml
 
-Functional, but practical. Good trade off of fast and high level.
+Functional, but practical. Good trade off of fast and high level. Fast FFI.
 
 Usage: For fun. Trading systems. For agents to write (fast compile, purity is encouraged even if not enforced). Decently fast solution with limited dependence on native libs.
 
