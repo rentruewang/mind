@@ -16,21 +16,37 @@ Personally, I treat all other languages as domain specific and use them from tim
 
 Simple and beautiful, it's **my favorite language**. Besides, it's an awesome glue language that exposes lots of C / C++ libraries, especially in machine learning. Really no alternative. My favorite scripting language.
 
-Usage: prototyping, machine learning, scripting, glue language for C++ libraries, not-so-performant solution for quick and easy tools / services
+Usage:
+- Prototyping
+- Machine learning
+- Scripting
+- Glue language for C++ libraries
+- Not-so-performant solution for quick and easy tools / services
 
 #### 🛠️ Modern C++ (Old C++, C, Cuda):
 
 Complicated but useful. Super fast (basically the 1x on benchmarks). Preferred when **performance** is needed. Modern C++ is also pleasant to write, except for debugging template errors.
 
-Usage: high performance computing, desktop UI, games, improve Python performance, computing bound CLI tools, performant solution for long running tools / services, any sort of low level stuff
+Usage:
+- High performance computing
+- Desktop UI
+- Games
+- Improve Python performance
+- Computing bound CLI tools
+- Performant libraries
+- Any sort of low level stuff
 
 **NOTE** Python and C++ are ubiquitous and don't have a lot of [deficiencies](https://softwareengineering.stackexchange.com/questions/329728/are-design-patterns-frowned-upon). They also don't have very few overlapping use cases.
 
 #### 🐫 OCaml
 
-Functional, but practical. Good trade off of fast and high level. Fast FFI.
+Functional, but practical. Good trade off of fast and high level. Fast FFI. Great type system.
 
-Usage: For fun. Trading systems. For agents to write (fast compile, purity is encouraged even if not enforced). Decently fast solution with limited dependence on native libs.
+Usage:
+- For fun.
+- Trading systems.
+- For agents to write (fast compile, purity is encouraged even if not enforced).
+- Performant applications (limited compatibility with world)
 
 ## Since when do languages of a project matter?
 
