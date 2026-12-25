@@ -23,6 +23,8 @@ Prefer context managers (in C++ RAII guard) to manage scope-related setups.
 
 Avoid initializing multiple variables on the same line unless they are trivial initialization.
 
+Reduce use of branches (`if/else` / pattern matching) unless necessary (prefer function + strategy, monads / binding operator) to simplify program states.
+
 ## Python code style
 
 1. Mainly use PEP 484.
@@ -53,7 +55,15 @@ Avoid initializing multiple variables on the same line unless they are trivial i
 10. Try avoiding polluting the global namespace (`using` statements).
 11. If there is a collision e.g. between `std` and ours, only do `using` on ours.
 12. Use `.hpp` `.cpp` for files names, when possible.
-13. Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
+13. Prefer usages of contracts whenver applicable, to avoid long template errors.
+14. Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
+
+## OCaml code style
+
+1. Use `snake_case` everywhere.
+2. Except things that must be `Upper_snake` like modules / exceptions.
+3. Try not to use OOP e.g. `object` / polymorphism.
+4. Use `dune fmt` (`ocamlformat`)
 
 ## LLM
 

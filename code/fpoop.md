@@ -26,6 +26,16 @@ OOP is about coupling different functions together into a single abstraction
 
 See this amazing [link](https://craftinginterpreters.com/representing-code.html) to see how visitor pattern in OOP simulates FP.
 
+!!! info
+
+   What crafting interpreter said:
+   Think of (class, method) as row / column in a table.
+   Then adding a subclass = add 1 row (easy for OOP).
+   Then adding a method = add 1 column (easy for FP).
+   Visitor pattern = a fixed column that you can fill.
+   In FP you add row by type class (dictionary passing).
+
+
 Perhaps typeclasses in FP simulates protocols in OOP?
 
 ## What each is good at
@@ -62,6 +72,11 @@ Compared to each other
   Relation between objects. This means you can use them however you like, each are going to be isolated for the most part.
 
 ## Problem with FP (sum types)
+
+!!! note
+
+   This is not wrong, but sum types, when it's not abused, is very nice.
+   But it gets abused a decent bit in Haskell (esp. GHC).
 
 I personally feel that immutability aspect of FP is very nice,
 but sum types (tagged union)... they make code easy to write but difficult to verify.

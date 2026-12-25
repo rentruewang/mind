@@ -6,31 +6,67 @@ These are more than enough to cover my use cases (I do not build too much fronte
 ##### Focus
 
 **I will focus on smallest set of languages that cover the most ideas.**
-With Python and C++, that covers pretty much everything in the backend side, and some frontend (Qt, CLI) stuff.
+With Python and C++ and OCaml, that covers pretty much everything in the backend side, and some frontend (Qt, CLI) stuff.
 
 Personally, I treat all other languages as domain specific and use them from time to time, but those aren't my focus. **Languages are the same anyways, so they can be picked up easily**.
 
-## What do I use Python and C++ for?
+## What do I write?
+
+I write Python / C++ / OCaml.
+
+Python is my favorite, but now there are too many vibe coders (I want some differentiation).
+C++ / OCaml is mostly free from them, as vibe coders mostly focus on (Python / JS / Rust / Shell).
+
+This section I talk about Python / C++ / OCaml.
 
 #### 🐍 Python:
 
 Simple and beautiful, it's **my favorite language**. Besides, it's an awesome glue language that exposes lots of C / C++ libraries, especially in machine learning. Really no alternative. My favorite scripting language.
 
-Usage: prototyping, machine learning, scripting, glue language for C++ libraries, not-so-performant solution for quick and easy tools / services
+Usage:
+- Prototyping
+- Machine learning / numeric / scientific
+- Scripting
+- Glue language for C++ libraries
+- Not-so-performant solution for quick and easy tools / services
 
 #### 🛠️ Modern C++ (Old C++, C, Cuda):
 
-Complicated but useful. Super fast (basically the 1x on benchmarks). Preferred when **performance** is needed. Modern C++ is also pleasant to write, except for debugging template errors.
+Complicated but useful. Super fast (basically the 1x on benchmarks). Preferred when **performance** is needed. Modern C++ is also much more secure and pleasant, (contracts exist to reduce templates errors,). Modern C++ also makes
 
-Usage: high performance computing, desktop UI, games, improve Python performance, computing bound CLI tools, performant solution for long running tools / services, any sort of low level stuff
+Usage:
+- High performance computing
+- Desktop UI
+- Games
+- Improve Python performance
+- Computing bound CLI tools
+- Performant libraries
+- Any sort of low level stuff (device level / asm)
 
-**NOTE** Python and C++ are ubiquitous and don't have a lot of [deficiencies](https://softwareengineering.stackexchange.com/questions/329728/are-design-patterns-frowned-upon). They also don't have very few overlapping use cases.
+!!! note
 
-#### 🚂 Haskell
+    Python and C++ are ubiquitous and don't have a lot of [deficiencies](https://softwareengineering.stackexchange.com/questions/329728/are-design-patterns-frowned-upon).
+    They also don't have very few overlapping use cases.
 
-Functional, what else do I need to say?
+#### 🐫 OCaml
 
-Usage: For now, for fun only. Python / C++ combo is too hard to beat.
+Functional, but practical. Good trade off of fast and high level. Fast FFI. Great type system.
+
+Usage:
+- For fun.
+- Trading systems.
+- For agents to write (fast compile, purity is encouraged even if not enforced).
+- Performant applications (limited compatibility with world)
+
+!!! info
+
+    OxCaml adopts a rust-like system for borrow checking, which solves data races.
+    Interestingly, the checker rules are way less strict compared to rust,
+    because OCaml has a GC, so its data race engine only handles multi threaded code.
+
+    E.g. rust's mut ref means all your ref are invalidated (because you may invalidate the local ref),
+    since variables clean up after themselves, this is needed.
+    Not an issue in OCaml, becasue NO single threaded change has data race, and there is GCg.
 
 ## Since when do languages of a project matter?
 
@@ -48,13 +84,16 @@ Java is my intro to data structures and algorithms, and is a very simple clean l
 
 ##### Rust
 
+!!! note
+
+    It won't replace C++ but it did become popular (I was wrong)... through agents.
+    It's one of the "blessed" vibe coding language (alongside shell / python / JS).
+    And there are 100x (?) more vibe coders than coders.
+
 I like the language. But the community isn't too likable (lots of cocky but ignorant people).
 Furthermore, since it will never replace C++ because it has no killer application, while being mostly overlapping in the same domain and style (both are kitchen sink languages), and as there exists very few pure rust libraries, incompatibility with C++ means it could not leverage the existing sea of libraries.
 
 > Programming in rust bogged down to thinking about language features rather than solving problems.
-
-Would it become big in the future? No, because only people who have learned about C++ would love rust.
-It won't be a successful language (mainstream) as C++ imo. Also too FP like, not C like, to be popular. Most languages that are popular look like C, also FP has its own issues [(sum types)](./fpoop.md).
 
 Since the type system must be compatible with native code to some extent, a lot of template boiler plate is used to represent the adhoc intermediate representation, and compile time suffers from that.
 There are also `trait`s all over the place, making it difficult to trace where the functions come from.
@@ -67,6 +106,7 @@ More dev attention than adoption.
 ##### Go
 
 I love the language, but simply have no use for it. It shines in building web backends / goroutines, but is outclassed by python / c++ in other areas, in terms of availability of tools / libraries and features.
+It's also too verbose for my liking (for non trivial problem).
 
 ##### JS/TS
 
