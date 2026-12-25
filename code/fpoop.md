@@ -2,9 +2,24 @@
 
 ## Style
 
+Insturctions are imperative, hence, I will focus on FP because it's the less "natural".
+
+### FP's interesting properties
+
 I think in general imperative programming is much more greedy, maintaining a state in your mind, and keep executing eagerly. Functional programming on the other hand operates on the abstraction of functions. It's lazy in nature and can enable optimization.
 
 Furthermore, FP favors data structures like linked lists and trees, where it's a node / data pattern rather than hashmaps / arrays, where data is grouped together and acting like a unit. This is because immutability makes it s.t. you need to create rather than mutate, making a wholistic data structure like array expensive to change.
+
+Assumes call stack is free. Because linked lists are built more often than arrays,
+you have to do a "foldr" pattern where you recurse to the bottom then reconstruct,
+to make linked list construction fast (appending to tail is O(n)).
+Therefore the computation order is often the opposite.
+
+Because of the immutability constraints, FP is very constrainted compared to imperative.
+And since it translates to imperative under the hood, imperative is more "powerful",
+whereas FP is cleaner due to being less flexible.
+
+### OOP
 
 Oop restrict access to data (encapsulation). Fp restrict mutation / allow easy composition of computation, to quote some random strangers:
 
@@ -25,6 +40,16 @@ OOP is about coupling different functions together into a single abstraction
 ## Visitor pattern
 
 See this amazing [link](https://craftinginterpreters.com/representing-code.html) to see how visitor pattern in OOP simulates FP.
+
+!!! info
+
+   What crafting interpreter said:
+   Think of (class, method) as row / column in a table.
+   Then adding a subclass = add 1 row (easy for OOP).
+   Then adding a method = add 1 column (easy for FP).
+   Visitor pattern = a fixed column that you can fill.
+   In FP you add row by type class (dictionary passing).
+
 
 Perhaps typeclasses in FP simulates protocols in OOP?
 
@@ -62,6 +87,11 @@ Compared to each other
   Relation between objects. This means you can use them however you like, each are going to be isolated for the most part.
 
 ## Problem with FP (sum types)
+
+!!! note
+
+   This is not wrong, but sum types, when it's not abused, is very nice.
+   But it gets abused a decent bit in Haskell (esp. GHC).
 
 I personally feel that immutability aspect of FP is very nice,
 but sum types (tagged union)... they make code easy to write but difficult to verify.
