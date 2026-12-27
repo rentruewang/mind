@@ -1,3 +1,9 @@
+(* let* x = value in body   =>   ( let* ) value (fun x -> body)
+   With let ( let* ) x f = List.map f x, it becomes List.map (fun x -> body) value *)
+
+(* Calculator example *)
+(* ------------------ *)
+
 (* # eval_rpn ["2"; "3"; "+"; "4"; "*"];;
 - : int option = Some 20
 # eval_rpn ["7"; "2"; "-"];;
@@ -10,6 +16,7 @@
 - : int option = None
 # eval_rpn ["1"; "x"];;
 - : int option = None *)
+
 
 let rec eval_rpn (tokens : string list) : int option =
   match tokens with
