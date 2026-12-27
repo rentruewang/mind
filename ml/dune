@@ -1,2 +1,2 @@
 (executables
- (names calculator brackets sudoku))
+ (names calculator brackets))
