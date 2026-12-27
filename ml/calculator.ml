@@ -6,7 +6,7 @@
    => ( let* ) [1;2;3] (fun x -> x + 1)
    => (fun x -> x + 1) [1;2;3]
 
-   Therefore you need to do let ( let* ) x f = List.map f x
+   Therefore you need to do let ( let* ) x f = List.map f x, then it would be the above example.
    *)
 
 (* Calculator example *)
