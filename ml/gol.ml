@@ -18,12 +18,8 @@ let alive_next (grid : string list) i j =
 
   (* If the current grid is alive. *)
   let alive_now i j =
-    let cur =
-      grid
-      |> List.mapi (fun idx str -> if i = idx then Some str.[j] else None)
-      |> List.filter_map Fun.id |> List.hd
-    in
-    cur = '#'
+    try (List.nth grid i).[j] = '#'
+    with Failure _ -> invalid_arg "Invalid so it's short"
   in
 
   (* Get the alive positions in list. *)
