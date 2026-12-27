@@ -35,6 +35,11 @@ Reduce use of branches (`if/else` / pattern matching) unless necessary (prefer f
 > but still you can keep 1 of the branch big as the main,
 > and others are kept small, or in the case where both branches are difficult
 > split into sub functions.
+>
+> Good code makes a function single purpose.
+> And, doing this makes the function's 1 purpose clear (the big branch),
+> or if it's `if f() else g()` then it's clear its a router.
+
 
 ## Python code style
 
