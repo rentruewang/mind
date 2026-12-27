@@ -1,10 +1,8 @@
 let ( let* ) x f = List.concat_map f x
-let w_of grid = List.length grid
-let h_of grid = grid |> List.hd |> String.length
 
 let step (grid : string list) : string list =
-  let w = w_of grid in
-  let h = h_of grid in
+  let w = List.length grid in
+  let h = grid |> List.hd |> String.length in
 
   let alive_next i j =
     (* Get all neighbors easily. *)
@@ -19,7 +17,7 @@ let step (grid : string list) : string list =
 
     (* If the current grid is alive. *)
     let alive_now i j =
-      try (List.nth grid i).[j] = '#'
+      try i >= 0 && i < w && j >= 0 && j < h && (List.nth grid i).[j] = '#'
       with Failure _ -> invalid_arg "Invalid so it's short"
     in
 
