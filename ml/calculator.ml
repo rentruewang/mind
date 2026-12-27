@@ -1,5 +1,13 @@
 (* let* x = value in body   =>   ( let* ) value (fun x -> body)
-   With let ( let* ) x f = List.map f x, it becomes List.map (fun x -> body) value *)
+   With let ( let* ) x f = List.map f x, it becomes List.map (fun x -> body) value
+
+   So this would fail:
+   let* f x = x f in let list = [1;2;3] in x + 1
+   => ( let* ) [1;2;3] (fun x -> x + 1)
+   => (fun x -> x + 1) [1;2;3]
+
+   Therefore you need to do let ( let* ) x f = List.map f x
+   *)
 
 (* Calculator example *)
 (* ------------------ *)
