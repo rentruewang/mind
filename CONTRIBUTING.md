@@ -25,6 +25,17 @@ Avoid initializing multiple variables on the same line unless they are trivial i
 
 Reduce use of branches (`if/else` / pattern matching) unless necessary (prefer function + strategy, monads / binding operator) to simplify program states.
 
+> For imperative, keep 1 big branch not nested and the small branches as early termination.
+> Instead of `if` ... `else` ... where both are big,
+> or `if` ... `else` small condition, do `if` small condition `return` `else` ... .
+> For `if` ... `else` ... put bodies into functions so you get `if f() else g()`.
+> Better yet, get rid of that by a strategy object.
+>
+> For functional, the `if` `else` / `match` is unavoidable because of no early return,
+> but still you can keep 1 of the branch big as the main,
+> and others are kept small, or in the case where both branches are difficult
+> split into sub functions.
+
 ## Python code style
 
 1. Mainly use PEP 484.
