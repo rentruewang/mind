@@ -26,7 +26,6 @@ let is_balanced (question : string) : bool =
     | "]" | ")" | "}" -> false
     | _ -> invalid_arg "Not handled."
   in
-  let is_right token = not @@ is_left token in
   let is_bracket = function
     | "[" | "(" | "{" | "]" | ")" | "}" -> true
     | _ -> false
@@ -39,7 +38,11 @@ let is_balanced (question : string) : bool =
   in
 
   (* Match the matched ones, return the rest. If empty then we win.
-     If starts with left, trim, if starts with right, keep. *)
+     If starts with left, trim, if starts with right, keep. 
+      
+     Observe that this is more awkward than the imperative stack based version,
+     becasue FP is less "powerful", and each recursive call is an implicit push,
+     so we don't get to decide to push (no match) or pop (matched).*)
   let rec rest_not_matched = function
     | left :: rest as all when is_left left -> (
         match rest_not_matched rest with
