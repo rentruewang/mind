@@ -1,4 +1,4 @@
-(* Boards are flat: 81 numbers, row by row *)
+(* Boards are flat lists: 81 numbers, row by row *)
 let parse rows =
   List.concat_map
     (fun row -> List.init 9 (fun i -> Char.code row.[i] - Char.code '0'))
@@ -116,10 +116,10 @@ let () =
   List.iter
     (fun (name, board, count) ->
       check ("first: " ^ name)
-        (match Sudoku.sudoku_first board with
+        (match Sudoku.sudoku_first (Iarray.of_list board) with
         | None -> count = 0
         | Some answer -> count > 0 && valid board answer);
-      let answers = Sudoku.sudoku_all board in
+      let answers = Sudoku.sudoku_all (Iarray.of_list board) in
       check ("all:   " ^ name)
         (List.length answers = count
         && List.length (List.sort_uniq compare answers) = count
