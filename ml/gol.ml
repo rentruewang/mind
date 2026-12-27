@@ -23,14 +23,12 @@ let alive_next (grid : string list) i j =
   in
 
   (* Get the alive positions in list. *)
-  let alive_nieghbors =
-    neighbors |> List.filter (fun (i, j) -> alive_now i j)
-  in
+  let alive_ngh = neighbors |> List.filter (fun (i, j) -> alive_now i j) in
 
-  if alive_now i j then
-    let l = List.length alive_nieghbors in
-    List.mem l [ 2; 3 ]
-  else List.length alive_nieghbors = 3
+  match (alive_now i j, List.length alive_ngh) with
+  | true, (2 | 3) -> true
+  | false, 3 -> true
+  | _ -> false
 
 let next_token grid i j = if alive_next grid i j then '#' else '.'
 
