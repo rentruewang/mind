@@ -15,6 +15,11 @@ you have to do a "foldr" pattern where you recurse to the bottom then reconstruc
 to make linked list construction fast (appending to tail is O(n)).
 Therefore the computation order is often the opposite.
 
+Lists are more like loops than a piece of data you store,
+because you cannot access it in O(1) anyways.
+It's quite interesting that when taking in a list, FP's mindset doesn't think about the whole list,
+but because what you really only have is a node, you think of how you travese the node structure and keeping the loop invariant.
+
 Because of the immutability constraints, FP is very constrainted compared to imperative.
 And since it translates to imperative under the hood, imperative is more "powerful",
 whereas FP is cleaner due to being less flexible.
