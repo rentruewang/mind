@@ -15,7 +15,11 @@
    which is push left bracket and pop while right and compare.
    but how to make a recursive solution (as a more FP solution)?
 
-   I also know that stack can be emulated by call stack, but how?s
+   Main challenge: I also know that stack can be emulated by call stack, but how?
+
+   -> Start a recursion as a push operation to get rid of the intermediate.
+   -> Return None in recursion or else we don't know sub expression answer,
+      becasue when sub failed the parent will also fail.
  *)
 
 let is_balanced (question : string) : bool =
