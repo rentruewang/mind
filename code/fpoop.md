@@ -13,6 +13,7 @@ Furthermore, FP favors data structures like linked lists and trees, where it's a
 Assumes call stack is free. Because linked lists are built more often than arrays,
 you have to do a "foldr" pattern where you recurse to the bottom then reconstruct,
 to make linked list construction fast (appending to tail is O(n)).
+This includes process head :: recurse tail which is implicitly a foldr of process ::.
 Therefore the computation order is often the opposite.
 
 Lists are more like loops than a piece of data you store,
