@@ -1,2 +1,2 @@
 (executables
- (names calculator brackets lazy_evals regex))
+ (names calculator brackets lazy_evals regex gol))
