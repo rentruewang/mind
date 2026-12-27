@@ -38,7 +38,9 @@ Usage:
 Complicated but useful, **my first language**. Super fast (basically the 1x on benchmarks). Preferred when **performance** is needed. Modern C++ is also much more secure and pleasant, (contracts exist to reduce templates errors,). Modern C++ also makes
 
 Since modern C++ is really expressive, I can write it at a higher level than Java / Go,
-while being faster and having more compatibility, same mental load (when I write Java / Go I optimize for perf as well),
+while being faster, having more compatibility (with C -> with everything),
+more diverse community (for stars) (Java / Go are more internet / enterprise),
+same mental load (when I write Java / Go I optimize for perf as well),
 so I notice myself never trying to reach for those languages.
 
 Usage:
