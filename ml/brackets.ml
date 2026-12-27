@@ -60,12 +60,13 @@ let is_balanced_2 (question : string) : bool =
   (* This one is way closer to the imperative version.
      Maintain a stack and selectively recursive call the right one.*)
   let rec stack_based stack = function
+    (* When terminate, stack should be empty. *)
     | [] -> stack = []
     | (("(" | "[" | "{") as left) :: rest -> stack_based (left :: stack) rest
     | ((")" | "]" | "}") as right) :: rest -> (
         match stack with
         | left :: below when right = matching left -> stack_based below rest
-        | _ -> false)
+        | _ -> false (* No match possible *))
     | _ :: rest -> stack_based stack rest
   in
   stack_based [] @@ question_list question
