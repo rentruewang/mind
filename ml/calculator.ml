@@ -26,7 +26,6 @@
 # eval_rpn ["1"; "x"];;
 - : int option = None *)
 
-
 let rec eval_rpn (tokens : string list) : int option =
   match tokens with
   (* Push to stack, keep going. *)

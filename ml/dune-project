@@ -7,20 +7,13 @@
 (source
  (github username/reponame))
 
-(authors "Author Name <author@example.com>")
+(authors "RenChu Wang <patrick1031wang@gmail.com>")
 
-(maintainers "Maintainer Name <maintainer@example.com>")
-
-(license LICENSE)
-
-(documentation https://url/to/documentation)
+(license MIT)
 
 (package
+ (allow_empty)
  (name ml)
- (synopsis "A short synopsis")
- (description "A longer description")
- (depends ocaml)
- (tags
-  ("add topics" "to describe" your project)))
+ (depends ocaml))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

@@ -1,2 +1,2 @@
-(executable
- (name calculator))
+(executables
+ (names calculator brackets))
