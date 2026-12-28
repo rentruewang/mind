@@ -114,4 +114,4 @@ Prefer context managers (in C++ RAII guard) to manage scope-related setups.
 >
 > 2. Tying to a scope means it doesn't work with variables inside a scope,
 >    who would get cleaned up in a normal, non context managing scope
->    Since there must be other factors at play,it is tied to non-local state.
+>    Since there must be other factors at play, it is tied to non-local state.
