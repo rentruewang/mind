@@ -107,6 +107,17 @@ FP: passing in and directly calling different functions is idiomatic.
 --> Downside: difficult to add variants, since every `match` must be updated.
 Note that here abstract means "working with different functions".
 
+## FP's bad code is more visible.
+
+FP's good code is ugly enough :), it's bad code is apparent,
+because complicated branching logic shows up in the syntax itself,
+state passing is explicit because no hidden mutable state you can use,
+and you can't easily bundle too much behavior in 1 function because syntax suffer.
+
+Though it's precisely this reason it makes certain things very ugly,
+like memoization is pretty much impossible to do without turning function IO in Haskell. (MemoTrie exists I know but it's complicated solution compared to hashmap).
+This is why I write OCaml.
+
 ## FP vs OOP abstraction
 
 FP abstracts functions and OOP abstracts objects (duh!)
