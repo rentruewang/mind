@@ -3,6 +3,7 @@
 ## General
 
 - **Shared**: Try to mimick the surrounding code.
+- **Simple**: Simplicity is preferred. Elegance can be simple too, but don't over do.
 - **C++**: Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
 - **LLM**: If you are LLM, follow [this repo's instructions](https://github.com/rentruewang/claude/tree/main/CLAUDE.md)
 
