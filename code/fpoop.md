@@ -92,6 +92,25 @@ Compared to each other
   Places where you can use the functions. This means instead of if-else, you can use function pointers and don't hard code the decision boundary.
   Relation between objects. This means you can use them however you like, each are going to be isolated for the most part.
 
+## FP keeps the code simple / elegant
+
+OOP: easy to add objects, difficult to add functions.
+--> A base function is usually be very abstract, and you add implementations by adding objects.
+--> Functions are few but abstract and big and generic, and many implementations.
+Note that here abstract means "working with different data".
+
+FP: passing in and directly calling different functions is idiomatic.
+--> 1 data need to work with many functions (to keep functions simple), writing new function and passing in is common.
+--> Data are simple but many functions.
+--> If data are complex, very few functions can be used on it.
+Note that here abstract means "working with different functions".
+
+## FP vs OOP abstraction
+
+FP abstracts functions and OOP abstracts objects (duh!)
+OOP -> interface hiding behavior
+FP -> function takes complex functions as parameters.
+
 ## Problem with FP (sum types)
 
 !!! note
