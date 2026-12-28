@@ -1,0 +1,7 @@
+(library
+ (name mind)
+ (modules brackets calculator diff gol regex))
+
+(executable
+ (name lazy_evals)
+ (modules lazy_evals))

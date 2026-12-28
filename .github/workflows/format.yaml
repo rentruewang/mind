@@ -49,3 +49,20 @@ jobs:
 
       - name: 🏃 black
         run: black --diff .
+
+  format-ocaml:
+    name: 🐫 Formatting OCaml
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🔔 Check out
+        uses: actions/checkout@v6
+
+      - name: 🏗️ OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.5"
+
+      - name: 🏃 ocamlformat
+        uses: ocaml/setup-ocaml/lint-fmt@v3
+        with:
+          working-directory: ml

@@ -1,0 +1,41 @@
+let ( let* ) x f = List.concat_map f x
+
+let step (grid : string list) : string list =
+  let w = List.length grid in
+  let h = grid |> List.hd |> String.length in
+
+  let alive_next i j =
+    (* Get all neighbors easily. *)
+    let neighbors =
+      let in_range w x = x >= 0 && x < w in
+      let* dx = [ -1; 0; 1 ] in
+      let* dy = [ -1; 0; 1 ] in
+      let x, y = (i + dx, j + dy) in
+      if (dx <> 0 || dy <> 0) && in_range w x && in_range h y then [ (x, y) ]
+      else []
+    in
+
+    (* If the current grid is alive. *)
+    let alive_now i j =
+      try i >= 0 && i < w && j >= 0 && j < h && (List.nth grid i).[j] = '#'
+      with Failure _ -> invalid_arg "Invalid so it's short"
+    in
+
+    (* Get the alive positions in list. *)
+    let alive_ngh = neighbors |> List.filter (fun (i, j) -> alive_now i j) in
+
+    match (alive_now i j, List.length alive_ngh) with
+    | true, (2 | 3) -> '#'
+    | false, 3 -> '#'
+    | _ -> '.'
+  in
+
+  let rec each_row row : string list =
+    let rec each_col col : char list =
+      if col >= h then [] else alive_next row col :: each_col (col + 1)
+    in
+    if row >= w then []
+    else (each_col 0 |> List.to_seq |> String.of_seq) :: each_row (row + 1)
+  in
+
+  each_row 0
