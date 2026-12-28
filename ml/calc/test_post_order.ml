@@ -1,9 +1,10 @@
-let case tokens expected = open Post_order in
-Alcotest.test_case (String.concat " " tokens) `Quick (fun () ->
-    Alcotest.check
-      (Alcotest.option Alcotest.int)
-      "result" expected (eval_rpn tokens))
-;;
+open Post_order
+
+let case tokens expected =
+  Alcotest.test_case (String.concat " " tokens) `Quick (fun () ->
+      Alcotest.check
+        (Alcotest.option Alcotest.int)
+        "result" expected (eval_rpn tokens))
 
 let () =
   Alcotest.run "calculator"

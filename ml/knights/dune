@@ -1,2 +1,2 @@
 (tests
- (names name test_knights))
+ (names test_knights))
