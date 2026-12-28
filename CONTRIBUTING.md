@@ -65,7 +65,7 @@ b = a + 1
 
 ## Initialization
 
-Avoid initializing multiple variables on the same line unless they are trivial initialization.
+Avoid initializing multiple variables on the same line unless they are trivial initialization or tuple assignemnt.
 
 ### C++
 
