@@ -12,7 +12,7 @@ Personally, I treat all other languages as domain specific and use them from tim
 
 ## What do I write?
 
-I write Python / C++ / OCaml.
+I write Python / C++ / OCaMind
 
 Python is my favorite, C++ is my first language, OCaml is current favorite.
 

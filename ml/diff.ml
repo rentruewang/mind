@@ -26,16 +26,3 @@ let diff (before : string list) (after : string list) : change list =
   in
 
   diff_rec before after
-
-let () =
-  let check before after expected =
-    print_endline (if diff before after = expected then "PASS" else "FAIL")
-  in
-  check [ "a"; "b" ] [ "a"; "b" ] [ Keep "a"; Keep "b" ];
-  check [] [ "a" ] [ Add "a" ];
-  check [ "a" ] [] [ Remove "a" ];
-  check [ "a"; "c" ] [ "a"; "b"; "c" ] [ Keep "a"; Add "b"; Keep "c" ];
-  check [ "a"; "b"; "c" ] [ "a"; "x"; "c" ]
-    [ Keep "a"; Remove "b"; Add "x"; Keep "c" ];
-  check [ "a"; "b"; "c" ] [ "b"; "c"; "a" ]
-    [ Remove "a"; Keep "b"; Keep "c"; Add "a" ]

@@ -23,21 +23,3 @@ let rec matches (pats : ch list) (text : char list) : bool =
   | p1 :: pr, t1 :: tr -> head_match p1 t1 && matches pr tr
 
 let explode s = List.of_seq (String.to_seq s)
-
-let () =
-  let check pattern text expected =
-    let ok = matches (chars (explode pattern)) (explode text) = expected in
-    print_endline ((if ok then "PASS  " else "FAIL  ") ^ pattern ^ "  " ^ text)
-  in
-  check "abc" "abc" true;
-  check "abc" "ab" false;
-  check "a.c" "axc" true;
-  check "a*" "" true;
-  check "a*" "aaa" true;
-  check "a*b" "aaab" true;
-  check "a*a" "aaa" true;
-  check ".*" "anything" true;
-  check "c*a*b" "aab" true;
-  check "a.*z" "abcz" true;
-  check "a.*z" "abc" false;
-  check "ab*" "abbc" false

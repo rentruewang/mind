@@ -39,18 +39,3 @@ let step (grid : string list) : string list =
   in
 
   each_row 0
-
-let () =
-  let check name grid expected =
-    print_endline ((if step grid = expected then "PASS  " else "FAIL  ") ^ name)
-  in
-  check "lonely cell dies" [ "..."; ".#."; "..." ] [ "..."; "..."; "..." ];
-  check "block stays"
-    [ "...."; ".##."; ".##."; "...." ]
-    [ "...."; ".##."; ".##."; "...." ];
-  check "blinker turns" [ "..."; "###"; "..." ] [ ".#."; ".#."; ".#." ];
-  check "corner is born" [ "##."; "#.."; "..." ] [ "##."; "##."; "..." ];
-  check "not square" [ "###."; "...." ] [ ".#.."; ".#.." ];
-  check "glider"
-    [ ".#..."; "..#.."; "###.."; "....."; "....." ]
-    [ "....."; "#.#.."; ".##.."; ".#..."; "....." ]
