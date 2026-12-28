@@ -65,8 +65,6 @@ b = a + 1
 
 ## Initialization
 
-### Shared
-
 Avoid initializing multiple variables on the same line unless they are trivial initialization.
 
 ### C++
@@ -76,8 +74,6 @@ Avoid initializing multiple variables on the same line unless they are trivial i
 3. Except when ambiguous, then use `()` normal initialization.
 
 ## Branches and braces
-
-### Shared
 
 Reduce use of branches (`if/else` / pattern matching) unless necessary (prefer function + strategy, monads / binding operator) to simplify program states.
 
