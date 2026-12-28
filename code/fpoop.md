@@ -96,13 +96,15 @@ Compared to each other
 
 OOP: easy to add objects, difficult to add functions.
 --> A base function is usually be very abstract, and you add implementations by adding objects.
---> Functions are few but abstract and big and generic, and many implementations.
+--> Functions are few but abstract and big (bigger than FP) and generic, and many implementations.
 Note that here abstract means "working with different data".
 
 FP: passing in and directly calling different functions is idiomatic.
 --> 1 data need to work with many functions (to keep functions simple), writing new function and passing in is common.
 --> Data are simple but many functions.
 --> If data are complex, very few functions can be used on it.
+--> Usually no bundled interface, just functions on plain data.
+--> Downside: difficult to add variants, since every `match` must be updated.
 Note that here abstract means "working with different functions".
 
 ## FP vs OOP abstraction
@@ -110,6 +112,9 @@ Note that here abstract means "working with different functions".
 FP abstracts functions and OOP abstracts objects (duh!)
 OOP -> interface hiding behavior
 FP -> function takes complex functions as parameters.
+Who picks the implementation: the object in OOP, the caller in FP.
+
+Both are tag + data: OOP groups code by tag, FP groups code by function.
 
 ## Problem with FP (sum types)
 
