@@ -86,7 +86,7 @@ Reduce use of branches (`if/else` / pattern matching) unless necessary (prefer f
 > For functional, the `if` `else` / `match` is unavoidable because of no early return,
 > but still you can keep 1 of the branch big as the main,
 > and others are kept small, or in the case where both branches are difficult
-> split into sub functions.
+> split into sub functions. Note that branches cost indentation in FP.
 >
 > Good code makes a function single purpose.
 > And, doing this makes the function's 1 purpose clear (the big branch),
