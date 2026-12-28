@@ -49,6 +49,17 @@
 
 ## Comments and documentation
 
+Always do comments above the line (or right of for short comments).
+
+E.g.
+
+```python
+a = 1
+
+# Comment like this.
+b = a + 1
+```
+
 - **Python**: Using `# section title ====` to mark sections because vscode recognizes it. Doc header should be short (prefer 1 line). More goes into the folder's `README.md`.
 - **C++**: Use `///` for documentation strings.
 
