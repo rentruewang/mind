@@ -26,7 +26,7 @@
    - E.g. some libraries have a lot of functionalities (e.g. `torch`), it's common to do `from torch import nn, optim...`. `import as` would result in many lines.
 2. All 1st party (in tree) objects should not be qualified
    - Example: Always `from our.module import func, Class`, not `module.func, module.Class`. This reduces clutter, ensure no duplicae names on 1st party objects, and is more in line with my C++ style.
-3. All 3rd objects (non modules) should be qualified with their module.
+3. All 3rd party objects (non modules) should be qualified with their module.
    - Example: `torch.Tensor` not `from torch import Tensor`.
 4. Prefer relative imports, but not outside the current module.
    - Example: `from .pkg import Module` is OK, but not `from ..pkg import Module`, directly use `from our.pkg import Module` if needed (assuming `our` is current package).
@@ -40,7 +40,7 @@
 ## Types
 
 - **Python**: Mainly use PEP 484. Try to add type hints as little as you can, while maintaining as high coverage as you can (use LSP).
-- **C++**: Prefer usages of contracts whenver applicable, to avoid long template errors.
+- **C++**: Prefer usages of contracts whenever applicable, to avoid long template errors.
 
 ## Classes and objects
 
@@ -94,7 +94,7 @@ Reduce use of branches (`if/else` / pattern matching) unless necessary (prefer f
 >
 > Good code makes a function single purpose.
 > And, doing this makes the function's 1 purpose clear (the big branch),
-> or if it's `if f() else g()` then it's clear its a router.
+> or if it's `if f() else g()` then it's clear it's a router.
 
 ### C++
 
