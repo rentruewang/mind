@@ -116,7 +116,7 @@ and you can't easily bundle too much behavior in 1 function because syntax suffe
 
 Though it's precisely this reason it makes certain things very ugly,
 like memoization is pretty much impossible to do without turning function IO in Haskell. (MemoTrie exists I know but it's complicated solution compared to hashmap).
-This is why I write OCaml.
+This is why OCaml is better because it's practical (imperative) when needed.
 
 ## FP vs OOP abstraction
 
