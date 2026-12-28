@@ -92,6 +92,41 @@ Compared to each other
   Places where you can use the functions. This means instead of if-else, you can use function pointers and don't hard code the decision boundary.
   Relation between objects. This means you can use them however you like, each are going to be isolated for the most part.
 
+## FP keeps the code simple / elegant
+
+OOP: easy to add objects, difficult to add functions.
+--> A base function is usually be very abstract, and you add implementations by adding objects.
+--> Functions are few but abstract and big (bigger than FP) and generic, and many implementations.
+Note that here abstract means "working with different data".
+
+FP: passing in and directly calling different functions is idiomatic.
+--> 1 data need to work with many functions (to keep functions simple), writing new function and passing in is common.
+--> Data are simple but many functions.
+--> If data are complex, very few functions can be used on it.
+--> Usually no bundled interface, just functions on plain data.
+--> Downside: difficult to add variants, since every `match` must be updated.
+Note that here abstract means "working with different functions".
+
+## FP's bad code is more visible.
+
+FP's good code is ugly enough :), it's bad code is apparent,
+because complicated branching logic shows up in the syntax itself,
+state passing is explicit because no hidden mutable state you can use,
+and you can't easily bundle too much behavior in 1 function because syntax suffer.
+
+Though it's precisely this reason it makes certain things very ugly,
+like memoization is pretty much impossible to do without turning function IO in Haskell. (MemoTrie exists I know but it's complicated solution compared to hashmap).
+This is why OCaml is better because it's practical (imperative) when needed.
+
+## FP vs OOP abstraction
+
+FP abstracts functions and OOP abstracts objects (duh!)
+OOP -> interface hiding behavior
+FP -> function takes complex functions as parameters.
+Who picks the implementation: the object in OOP, the caller in FP.
+
+Both are tag + data: OOP groups code by tag, FP groups code by function.
+
 ## Problem with FP (sum types)
 
 !!! note
