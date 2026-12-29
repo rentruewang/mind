@@ -133,6 +133,11 @@ Though it's precisely this reason it makes certain things very ugly,
 like memoization is pretty much impossible to do without turning function IO in Haskell. (MemoTrie exists I know but it's complicated solution compared to hashmap).
 This is why OCaml is better because it's practical (imperative) when needed.
 
+FP also punishes you for premature optimization. Because it's less flexible,
+if you made a wrong assumption early on you regret it a lot later in fixing it.
+Where imperative code often allows you to comment specific lines out and "switch" implementation,
+FP you have no such flexibility (because of **abstraction** and **branches**).
+
 ## FP vs OOP abstraction
 
 FP abstracts functions and OOP abstracts objects (duh!)

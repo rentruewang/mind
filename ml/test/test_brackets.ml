@@ -1,3 +1,5 @@
+open Mind.Brackets
+
 let suite is_balanced =
   let case text expected =
     Alcotest.test_case text `Quick (fun () ->
@@ -14,7 +16,4 @@ let suite is_balanced =
 
 let () =
   Alcotest.run "brackets"
-    [
-      ("call stack", suite Mind.Brackets.is_balanced_1);
-      ("stack", suite Mind.Brackets.is_balanced_2);
-    ]
+    [ ("call stack", suite is_balanced_1); ("stack", suite is_balanced_2) ]

@@ -1,3 +1,5 @@
+open Knights
+
 let moves =
   [ (1, 2); (2, 1); (2, -1); (1, -2); (-1, -2); (-2, -1); (-2, 1); (-1, 2) ]
 
@@ -14,7 +16,6 @@ let valid n path =
   && List.for_all on_board path && jumps path
 
 let () =
-  let tour = Knights.tour in
   let check name ok =
     print_endline ((if ok then "PASS  " else "FAIL  ") ^ name)
   in
