@@ -76,6 +76,9 @@ let describe = function
 
 ### Day 2: opaque variant
 
+Opaque from this day onwards, even though day 2 is still variants,
+it's hidden behind behavior, like frozen dataclass hidden behind interface.
+
 Callers fixed once.
 
 ```ocaml
