@@ -1,6 +1,9 @@
 (* Honestly a function would be better (a function of 'a -> 'a -> int),
    here it's more like my practicing session.
-   A module only better when grouping multiple functions. *)
+   A module only better when grouping multiple functions.
+   
+   Also if you write a function e.g. let sort cmp xs = ...
+   the inference skips the things annotation that is a big complex (see merge_sort). *)
 module type Ord = sig
   type t
 
