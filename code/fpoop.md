@@ -56,8 +56,14 @@ See this amazing [link](https://craftinginterpreters.com/representing-code.html)
    Visitor pattern = a fixed column that you can fill.
    In FP you add row by type class (dictionary passing).
 
+## Simulate OOP in FP; how to migrate a codebase?
 
-Perhaps typeclasses in FP simulates protocols in OOP?
+1. Make the code mostly immutable. Try not to use polymorphism that inherits data -> FP works best.
+2. Variant of known types + a Custom constructor (you can read inside variants not closures).
+3. Dictionary passing for strategy pattern / interface.
+4. Single function interface -> just a function type.
+
+Note that dictionary can be created by a `let f a b c = ...` where a b c are `__init__`.
 
 ## What each is good at
 

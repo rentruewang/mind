@@ -2,6 +2,7 @@
 
 ## General
 
+- **Functional**: If it cannot be expressed by FP, perhaps it's not a good pattern.
 - **Shared**: Try to mimick the surrounding code.
 - **Simple**: Simplicity is preferred. Elegance can be simple too, but don't over do.
 - **C++**: Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
