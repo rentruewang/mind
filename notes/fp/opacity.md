@@ -74,7 +74,7 @@ let describe = function
   | Shape.Rect _ -> "boxy"
 ```
 
-### Day 2: opaque variant
+### Day 2: opaque variant (starts to get OOP, outsider still not easy to add class)
 
 Opaque from this day onwards, even though day 2 is still variants,
 it's hidden behind behavior, like frozen dataclass hidden behind interface.
@@ -99,7 +99,7 @@ let s = Shape.circle 2.
 let describe s = if Shape.is_round s then "round" else "boxy"
 ```
 
-### Day 3: opaque record of data
+### Day 3: opaque record of data (outsider starts being able to add class if exported)
 
 Only `shape.ml` changes.
 
