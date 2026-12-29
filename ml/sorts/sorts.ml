@@ -49,7 +49,7 @@ let isort_2 : type a. (module Ord with type t = a) -> a list -> a list =
 (* let rec merge_sort (type a) (module O : Ord with type t = a) (xs : a list) = *)
 
 (* To the body of merge_sort, type a. already makes merge_sort polymorphic.
-   Refer to the manual: locally abstract types (under langauge extensions). *)
+    Refer to the manual: locally abstract types (under langauge extensions). *)
 let rec merge_sort : type a. (module Ord with type t = a) -> a list -> a list =
  fun (module O) xs ->
   let rec merge xs ys =
