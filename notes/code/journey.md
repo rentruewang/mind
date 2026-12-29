@@ -50,6 +50,12 @@ Tho, my skills have improved, and I write with decent modularity and elegance in
 
 [Trying to be the stoneager](https://www.reddit.com/r/rustjerk/comments/wey6dy/im_in_this_photo_and_i_dont_like_it/), moving from simplified, elegant elitist and overthinking, modular boilater.
 
+### 2027
+
+FP. Ocaml is now my favorite languages.
+
+Trend continues from 2026 where
+
 ## Platform type code I read
 
 2019/08: CPython. Specifically around types.

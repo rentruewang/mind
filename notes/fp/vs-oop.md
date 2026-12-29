@@ -43,7 +43,7 @@ In FP, a side effect can be thought of as taking state as input and returning ad
 
 OOP is about coupling different functions together into a single abstraction
 
-## Visitor pattern
+## Expression problem (visitor pattern)
 
 See this amazing [link](https://craftinginterpreters.com/representing-code.html) to see how visitor pattern in OOP simulates FP.
 
@@ -64,6 +64,15 @@ See this amazing [link](https://craftinginterpreters.com/representing-code.html)
 4. Single function interface -> just a function type.
 
 Note that dictionary can be created by a `let f a b c = ...` where a b c are `__init__`.
+
+## Type information at runtime
+
+FP often erases the type info at runtime, because there is no point carrying the type info.
+OOP gets it for free, because the methods require a vtable, so you can get those for free.
+For FP, a lot of functions are generic, so carrying info makes no sense.
+
+In OOP, switching an implementation is thus easy (every object has the choice).
+In FP, a "method" call is _explicit_ e.g. `Hashtbl.find` is not opaque.
 
 ## What each is good at
 
