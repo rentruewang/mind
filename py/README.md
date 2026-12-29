@@ -1,4 +1,3 @@
 # Python
 
-- https://github.com/python/cpython
-- Everything is an object.
+See my [CONTRIBUTING.md](https://github.com/rentruewang/mind/blob/main/CONTRIBUTING.md)
