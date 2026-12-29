@@ -43,7 +43,7 @@ In FP, a side effect can be thought of as taking state as input and returning ad
 
 OOP is about coupling different functions together into a single abstraction
 
-## Visitor pattern
+## Expression problem (visitor pattern)
 
 See this amazing [link](https://craftinginterpreters.com/representing-code.html) to see how visitor pattern in OOP simulates FP.
 

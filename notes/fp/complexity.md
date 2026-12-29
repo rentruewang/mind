@@ -40,11 +40,14 @@ In OOP, objects (types) bundle (multiple) behavior and data.
 If your function handles a type that means it must handle every sub type.
 Therfore, OOP functions are often very abstract (or else you have to define many classes).
 To make a class generic, you make its behavior generic (but not too generic).
-This makes the type system complex because of the sheer number.
+This makes the type system complex because of the sheer number,
+and your functions must be defensive (abstract) because you don't know what's underneath.
 
-In FP, data are usually directly exposed to user, everything knows each other's types.
+In FP, data are usually directly exposed to user, everything knows each other's concrete types.
 or stored in simple immutable records, and complexities are in functions (opaque but pure -> safe).
 And since "bundling" data + behavior is not a thing in FP, the transformation from underlying data is obvious (blessing and curse).
+Because FP have simpler types, the functions are sipmler,
+you can still do dynamic dispatch, but it's opt in (module passing, record passing).
 
 If you want bundled, opaque "interface"s like OOP, you have to do dictionary passing in FP (opt in),
 making it a choice that you can take.
