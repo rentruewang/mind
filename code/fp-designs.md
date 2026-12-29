@@ -116,6 +116,18 @@ let plain_fold  = fib_fold ~base:Fun.id ~combine:( + )
 let count_calls = fib_fold ~base:... ~combine:...
 ```
 
+## Church encoding
+
+Value = `accept` (the caller passes in the visitor's branches).
+
+```ocaml
+let none   = fun ~on_none ~on_some:_ -> on_none
+let some x = fun ~on_none:_ ~on_some -> on_some x
+
+(some 3) ~on_none:"empty" ~on_some:string_of_int   (* "3" *)
+none     ~on_none:"empty" ~on_some:string_of_int   (* "empty" *)
+```
+
 ## Defunctionalization
 
 Partial application → data class (so you can print it).  
@@ -138,18 +150,6 @@ let apply init t =
 ```
 
 Limit: fixed set of cases.
-
-## Church encoding
-
-Value = `accept` (the caller passes in the visitor's branches).
-
-```ocaml
-let none   = fun ~on_none ~on_some:_ -> on_none
-let some x = fun ~on_none:_ ~on_some -> on_some x
-
-(some 3) ~on_none:"empty" ~on_some:string_of_int   (* "3" *)
-none     ~on_none:"empty" ~on_some:string_of_int   (* "empty" *)
-```
 
 ## Free monad
 
