@@ -2,7 +2,6 @@
 
 ## General
 
-- **Functional**: If it cannot be expressed by FP, perhaps it's not a good pattern.
 - **Shared**: Try to mimick the surrounding code.
 - **Simple**: Simplicity is preferred. Elegance can be simple too, but don't over do.
 - **C++**: Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
@@ -117,3 +116,10 @@ Prefer context managers (in C++ RAII guard) to manage scope-related setups.
 > 2. Tying to a scope means it doesn't work with variables inside a scope,
 >    who would get cleaned up in a normal, non context managing scope
 >    Since there must be other factors at play, it is tied to non-local state.
+
+## Functional Programming
+
+If it cannot be expressed by FP, perhaps it's not a good pattern.
+
+When writing in Python / C++, try to think: what design would I choose in OCaml?
+Mental model: OCaml -> then translate to Python / C++.
