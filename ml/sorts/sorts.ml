@@ -1,9 +1,11 @@
-(* Honestly a function would be better (a function of 'a -> 'a -> int),
-   here it's more like my practicing session.
-   A module only better when grouping multiple functions.
-   
-   Also if you write a function e.g. let sort cmp xs = ...
-   the inference skips the things annotation that is a big complex (see merge_sort). *)
+(* Honestly a function (record if I group) would be better (a function of 'a -> 'a -> int),
+    because inference takes care of the types so you can write just `let sort cmp xs`.
+
+   See `merge_sort` for the abstract type things that get inferred.
+
+   A module would only be better fit if I need the type myself,
+    or when someone else is writing one (then I use a functor). *)
+
 module type Ord = sig
   type t
 
@@ -35,15 +37,15 @@ let isort_2 : type a. (module Ord with type t = a) -> a list -> a list =
   insertion_sort (module M) xs
 
 (* Syntax error: let-extension (with punning) expected.ocamllsp
-   `let` cannot take a type parameters, only type can *)
+    `let` cannot take a type parameters, only type can *)
 (* let 'a isort : 'a sorter = insertion_sort *)
 
-(* This is not automatically inferred. *)
-(* The signature for this packaged module couldn't be inferred.ocamllsp *)
-(* let rec merge_sort (module O) xs =  *)
+(* This is not automatically inferred.
+    The signature for this packaged module couldn't be inferred.ocamllsp
+    let rec merge_sort (module O) xs =  *)
 
 (* This is not working because (type a) to the code inside the body,
-   merge_sort is not polymorphic yet. *)
+    `merge_sort` is not polymorphic yet. *)
 (* let rec merge_sort (type a) (module O : Ord with type t = a) (xs : a list) = *)
 
 (* To the body of merge_sort, type a. already makes merge_sort polymorphic.
