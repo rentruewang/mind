@@ -14,7 +14,7 @@ OCaml. `type tensor = float array`.
 
 - **Unlimited types, fixed operations:** closure or class.
 - **Fixed types, unlimited operations:** data + `match`.
-- This trade-off is the *expression problem*.
+- This trade-off is the _expression problem_.
 - Strategy disappears once functions are values. Visitor mostly disappears once you have `match`.
 
 ## Escape hatch
@@ -275,7 +275,7 @@ struct Plane  : Hittable { ... };
 // it either doesn't compile or slices the data, which is not what you want.
 vector<shared_ptr<Hittable>> world = { sphere, plane };
 // hit is looked up on the object.
-obj->hit(r);                    
+obj->hit(r);
 ```
 
 The closure way (1 type):
@@ -320,10 +320,10 @@ List.map (hit r) world
 
 ```ocaml
 (* static *)
-let f (v : int Vec.t) = Vec.get v 0                
+let f (v : int Vec.t) = Vec.get v 0
 (* dynamic: V picks get, not v (you call V explicitly, not automatic.
    You chose what to pass in when you called g (module Vec) ... . *)
-let g (module V : VEC) ... = let v = ... in V.get v 0 
+let g (module V : VEC) ... = let v = ... in V.get v 0
 ```
 
 `v` carries no methods → `Vec.t` and `Slow.t` can't share a list (wrap in a record of functions).  
