@@ -3,7 +3,7 @@ site_name = "Mind"
 site_author = "RenChu Wang"
 site_url = "https://mind.rentruewang.com/"
 copyright = "Copyright &copy; 2026 RenChu Wang"
-docs_dir = "docs"
+docs_dir = "notes"
 site_dir = "site"
 
 repo_url = "https://github.com/rentruewang/mind"
