@@ -32,7 +32,10 @@ you might also need to track state changes due to lack of purity.
 
 When global data are immutable, every change is local,
 making reasoning about logic easy, since the state of the application doesn't matter.
-This is another reason why FP can be easier than OOP
+This is another reason why FP can be easier than OOP.
+
+You can still pass in massive records in FP, but unlike OOP / imperative,
+it's easy to spot (hidden global state modification can happen anywhere).
 
 ## Simple, transparent data makes less coupling
 
@@ -50,7 +53,7 @@ Because FP have simpler types, the functions are sipmler,
 you can still do dynamic dispatch, but it's opt in (module passing, record passing).
 
 If you want bundled, opaque "interface"s like OOP, you have to do dictionary passing in FP (opt in),
-making it a choice that you can take.
+making it a choice that you can take (it's also clunckier so people do it less).
 
 The transparent immutable data does make it difficult to change representation in FP.
 
@@ -59,4 +62,3 @@ The transparent immutable data does make it difficult to change representation i
 OOP bundles objects and behavior together, so even if the object itself is transparent (records) and immutable,
 so long as it hides behind an interface, it's opaque (without type cast),
 because there may be a subtype that modifies, who knows?
-
