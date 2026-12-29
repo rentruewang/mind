@@ -1,3 +1,6 @@
+(* Honestly a function would be better (a function of 'a -> 'a -> int),
+   here it's more like my practicing session.
+   A module only better when grouping multiple functions. *)
 module type Ord = sig
   type t
 
