@@ -211,8 +211,9 @@ let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float l
 (* See the full example in existential.ml in the same repo.
    Packing lets you put metrics (mean / max) in the same list.
 
-   For 1 operation, there is no real difference from closures,
-   when `[ op mean; op max_ ]` is just as concise.
+   For 1 operation, closure is superior: `[ op mean; op max_ ]`.
+   Existential needs `[ Metric mean; Metric max_ ]` + `List.map op`,
+   which is not fewer words.
 
    With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
    the former takes any op later, the latter needs a new list per op. *)
@@ -243,7 +244,7 @@ or re-running `mean_c` on every prefix (O(n²)).
 Limit: this is only for operations built from the existing steps.
 A new step (e.g. `merge`) still means updating every metric.
 
-### Mixed types in one list
+**Mixed types in one list**
 
 List = one element type, so wrap first.  
 C++ = object carries its methods (vtable).  
@@ -282,7 +283,7 @@ end
 module Sphere = struct type t = { center : vec3; radius : float }  let hit s r = ... end
 module Plane  = struct type t = { y : float }                      let hit p r = ... end
 
-(* object + its module, 'a is hidden *)
+(* existential: object + its module, 'a is hidden (shows as $a) *)
 type hittable = Hittable : (module HITTABLE with type t = 'a) * 'a -> hittable
 
 let world : hittable list = [
@@ -290,7 +291,8 @@ let world : hittable list = [
   Hittable ((module Plane),  { y = 0. });
 ]
 
-let hit r (Hittable ((module M), obj)) = M.hit obj r     (* M picks hit *)
+(* M picks hit. obj : $a, M.t = $a, M.hit = $a -> ray -> bool *)
+let hit r (Hittable ((module M), obj)) = M.hit obj r 
 
 List.map (hit r) world
 ```
