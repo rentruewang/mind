@@ -66,6 +66,8 @@ unit_range show    (* prints the spec *)
 `fib plain n` = `plain.fib(n)`.  
 `self` = what the inner calls do (log, cache, skip).
 
+In an OOP subclass, subclass implementation defines whether or not to recurse as well.
+
 ```ocaml
 let fib self n =
   if n < 2 then n
