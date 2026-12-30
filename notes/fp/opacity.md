@@ -197,7 +197,8 @@ An OCaml `module` is essentially a class object in python,
 functions in it are like methods, but only called on the class,
 it's like `Class.method(obj, *args, **kwargs)` in python (think `List.map`).
 
-Here: `SHAPE` is the file module (`shape.py`), and `Circle` / `Rect` map to classes (`shape.Circle, shape.Rect`)
+Here: `Shape` (defined by `shape.ml`) is the file module (`shape.py`), and `Circle` / `Rect` map to classes (`shape.Circle, shape.Rect`).
+Since in OCaml modules are both file and classes, you can have a `circle.ml` / `rect.ml` defining `t` `area` `describe` each.
 
 Note: `__init__` gets translated to `classmethod` constructor.
 
