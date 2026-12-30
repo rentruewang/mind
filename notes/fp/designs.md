@@ -191,28 +191,54 @@ and+ y = Some 2 in
 x + y                (* Some 3 *)
 ```
 
-## Existential packing
+## Existential packing (fat pointer, polymorphism)
 
-Hides the internal state, keeps some structure open.  
-Closure = hides everything (can't see `init`, `update`).  
-`'s` only inside the braces = hidden.
+Hides the internal state and its type, but keeps the steps open.
+`'s` only inside the braces, not in the result type = hidden.
+
+- Fixed set of types: use a variant.
+- Open set, callers only need the result: use a closure (default).
+- Open set, callers need the steps: use an existential.
+
+**Closure**: the operation is baked in, so all you can do is call it.  
+**Existential**: the steps stay open, so you can write new operations later.
 
 ```ocaml
-type 'i metric =
-  | Metric : {
-      init    : 's;
-      update  : 's -> 'i -> 's;
-      compute : 's -> float;
-    } -> 'i metric
+(* See the full example in existential.ml in the same repo.
+   Packing lets you put metrics (mean / max) in the same list.
+   For 1 operation, there is no real difference from closures,
+   when `[op mean, op max_]` is just as concise.
+
+   With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
+   the former takes any op later, the latter needs a new list per op. *)
+
+type 'i metric = Metric : {
+  init    : 's;
+  update  : 's -> 'i -> 's;
+  compute : 's -> float;
+} -> 'i metric
 
 let mean = Metric { init = (0., 0);       ... }   (* 's = float * int *)
 let max_ = Metric { init = neg_infinity;  ... }   (* 's = float *)
 
 let all : float metric list = [ mean; max_ ]      (* different states, one list *)
 
-(* fold can still use what's inside *)
-let run_metric (Metric m) xs = m.compute (List.fold_left m.update m.init xs)
+(* 1st operation: final result *)
+let run (Metric m) xs = m.compute (List.fold_left m.update m.init xs)
+
+(* 2nd operation: result after every input. Works on `all` as is! *)
+let running (Metric m) xs =
+  List.fold_left_map (fun s x -> let s = m.update s x in (s, m.compute s)) m.init xs |> snd
 ```
+
+On `[1.; 5.; 3.]`, both versions of `mean` give `3.` for `run` and `[1.; 3.; 3.]` for `running`.
+
+Both write each fold once. The gain: the steps are kept as data, so one `mean`
+works with every operation, and one list is enough.
+Halfway to defunctionalization: the steps are visible, but can't be printed.
+
+Limit: this is only for operations built from the existing steps.
+A new step (e.g. `merge`) still means updating every metric.
 
 ## Lens
 

@@ -1,4 +1,4 @@
-# Opacity (from transparent to opaque)
+# Opacity (from transparent to opaque to module)
 
 In OOP it's really easy to migrate implementations, because data are usually coupled with behaviors,
 and you can easily swap out new objects to get new behaviors.
@@ -8,7 +8,8 @@ This is because OOP objects are opaque.
 In FP, you don't get the same, because usually data is transparent,
 and you need to explicitly call the function associated with it (no methods).
 
-So this page shows an example showing a "spectrum" from transparency to opaque.
+So this page shows an example showing a "spectrum" from transparency to opaque,
+then finally to `module`, the official way of polymorphism.
 
 ## OCaml specific
 
@@ -143,16 +144,146 @@ let pentagon a = {
 let () = List.iter Shape.print [ Shape.circle 2.; pentagon 2. ]
 ```
 
+- Gives up on exposing data: hidden in closures, functions only (see [closure or data section](./designs.md))
+- Need `r`? expose a function, e.g. `radius : unit -> float option`
+- Can mix in one list
+
+### Day 5: one module per shape (polymorphic)
+
+Under the hood this is dictionary passing.
+
+Like day 4, but data is separate and keeps its type.
+OCaml modules take over the role of both Python's file modules and classes.
+
+```ocaml
+module type SHAPE = sig
+  type t
+  val area : t -> float
+  val describe : t -> string
+end
+
+module Circle = struct
+  type t = { r : float }
+  let area c = Float.pi *. c.r *. c.r
+  let describe _ = "round"
+end
+
+module Rect = struct
+  type t = { w : float; h : float }
+  let area r = r.w *. r.h
+  let describe _ = "boxy"
+end
+
+let print (type a) (module S : SHAPE with type t = a) (s : a) =
+  Printf.printf "%s: %f\n" (S.describe s) (S.area s)
+
+let c = { Circle.r = 2. }
+let r = { Rect.w = 3.; h = 4. }
+let () = print (module Circle) c; print (module Rect) r
+let w = r.Rect.w   (* extras still accessible *)
+```
+
+- `Circle` / `Rect` don't mention `: SHAPE` (duck typing, checked at compile time). If they did, fields / extras would be hidden outside. To hide, better put it in the `.mli`: still accessible inside the file, hidden outside.
+
+- Like a fat pointer: data + its functions
+- Module = record of functions (+ types, compile time only)
+- Outsider adds a shape: write a new module, library untouched
+- `{ Rect.w = 3.; ... }` is nothing special: inside `Rect` it's just `w`,
+  outside it needs the module prefix (same as `Rect.area`)
+
+**Compared to OOP**
+
+`module` = both file and class.
+
+A module in python is essentially an object that is polymorphic (`__all__` is the interface).
+
+An OCaml `module` is essentially a class object in python,
+functions in it are like methods, but only called on the class,
+it's like `Class.method(obj, *args, **kwargs)` in python (think `List.map`).
+
+Here: `Shape` (defined by `shape.ml`) is the file module (`shape.py`), and `Circle` / `Rect` map to classes (`shape.Circle, shape.Rect`).
+Since in OCaml modules are both file and classes, you can have a `circle.ml` / `rect.ml` defining `t` `area` `describe` each.
+
+Note: `__init__` gets translated to `classmethod` constructor.
+
+**Mixing in one list**: modules can go in one list, because modules are polymorphic, and `t` is hidden by `: SHAPE`,
+since `t` is erased at runtime, and no contract saying how others can access.
+
+```ocaml
+(* modules: functions only, add `val data : t` to SHAPE to carry data *)
+let modules = [ (module Circle : SHAPE); (module Rect : SHAPE) ]
+
+(* day 4 style record + data: cast to any first, but Any means no recover data. *)
+type 'a shape = { area : 'a -> float; data : 'a }
+type any = Any : 'a shape -> any
+let shapes = [ Any { area = Circle.area; data = c }; Any { area = Rect.area; data = r } ]
+```
+
+This is **existential packing**: `'a` is hidden, only `packed` is left (see the section in [designs](./designs.md)).
+
+Circle and rect are erased, but both are pointers, and pointers have a fixed size, so it's the same offset.
+The compiler verifies it's correct for every type placeholder `'a`, so it's allowed.
+Note: this is a fat pointer.
+
+```ocaml
+(* fat pointer: module + data *)
+type packed = Packed : { m : (module SHAPE with type t = 'a); data : 'a } -> packed
+let packs = [ Packed { m = (module Circle); data = c }; Packed { m = (module Rect); data = r } ]
+let area (Packed { m = (module S); data }) = S.area data
+```
+
+**Dispatch**
+
+- `Rect.area r`: static, function known by name
+- `S.area s`: dynamic, function read from the module
+- Generic function = one compiled copy, types checked then erased (like Java)
+- No monomorphization (one copy per type, like Rust / C++)
+
+## Fixed data vs fixed behavior
+
+- OOP interface: fixes the **behavior**, data can vary
+  - `Rect` can have extra public `w`, `h` and still be a `Shape`
+- FP function reading record fields: fixes the **data**
+  - Extra fields = different type, compile error
+  - Fields are read by position, so the layout must be known
+
+```ocaml
+type shape = { area : float; describe : string }
+type rect = { area : float; describe : string; w : float; h : float }
+
+let print (s : shape) = print_endline s.describe
+let r : rect = { area = 12.; describe = "boxy"; w = 3.; h = 4. }
+let () = print r   (* Error: r has type rect, expected shape *)
+```
+
+To let data vary:
+
+- Hide the data (day 4)
+- Pass data and functions separately (day 5)
+- Composition: shape inside, extras outside
+
+```ocaml
+type shape = { area : float; describe : string }
+type rect = { shape : shape; w : float; h : float }
+
+let print (s : shape) = print_endline s.describe
+let r = { shape = { area = 12.; describe = "boxy" }; w = 3.; h = 4. }
+let () = print r.shape   (* explicit "upcast" *)
+let w = r.w              (* extras *)
+```
+
 ## Comparison
 
-|                     | Day 1                      | Day 2               | Day 3                                 | Day 4 (OOP like)                 |
-| ------------------- | -------------------------- | ------------------- | ------------------------------------- | -------------------------------- |
-| Internals hidden    | No                         | Yes                 | Yes                                   | Data yes (closures), record no   |
-| Change storage      | Breaks callers             | `shape.ml` only     | `shape.ml` only                       | That shape's constructor only    |
-| Owner adds shape    | Every `match` everywhere   | `shape.ml` + `.mli` | `shape.ml` + `.mli`                   | One function                     |
-| Outsider adds shape | No                         | No                  | No                                    | **Yes**                          |
-| Add operation       | Easy, anyone               | Easy, owner         | Easy, owner, if stored data is enough | Every constructor                |
-| Dispatch            | `match` on tag             | `match` on tag      | Stored value or `match` on `kind`     | Call stored function             |
-| OOP equivalent      | Public data + `isinstance` | Private fields      | Private fields                        | Private fields + virtual methods |
+|                     | Day 1                      | Day 2               | Day 3                                 | Day 4 (OOP like)                 | Day 5 (modules, OOP's class objects)       |
+| ------------------- | -------------------------- | ------------------- | ------------------------------------- | -------------------------------- | ------------------------------------------ |
+| Internals hidden    | No                         | Yes                 | Yes                                   | Data yes (closures), record no   | Optional (`type t` opaque or not)          |
+| Change storage      | Breaks callers             | `shape.ml` only     | `shape.ml` only                       | That shape's constructor only    | That shape's module only, if opaque        |
+| Owner adds shape    | Every `match` everywhere   | `shape.ml` + `.mli` | `shape.ml` + `.mli`                   | One function                     | One module                                 |
+| Outsider adds shape | No                         | No                  | No                                    | **Yes**                          | **Yes**                                    |
+| Add operation       | Easy, anyone               | Easy, owner         | Easy, owner, if stored data is enough | Every constructor                | `SHAPE` + every module                     |
+| Dispatch            | `match` on tag             | `match` on tag      | Stored value or `match` on `kind`     | Call stored function             | Call function from passed module           |
+| OOP equivalent      | Public data + `isinstance` | Private fields      | Private fields                        | Private fields + virtual methods | Interface + static methods, data passed in |
+| Extras accessible   | Yes, by `match`            | No                  | No                                    | No                               | Yes                                        |
+| Mix in one list     | Yes                        | Yes                 | Yes                                   | Yes                              | Only if packed                             |
 
 **Expression problem:** variant = easy operations, hard shapes. Record of functions = the reverse.
