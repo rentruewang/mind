@@ -222,8 +222,9 @@ let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float l
 
     Assume `mean`, `max_` have different type args, they cannot go in a list.
     For 1 operation, closure is superior: `[ op mean; op max_ ]`.
-    Existential needs `[ Metric mean; Metric max_ ] |> List.map op`,
-    which is not fewer words.
+    Existential needs `[ Metric mean; Metric max_ ] |> List.map f`,
+    longer, needs type definitions, and still needs to define an `f`.
+    Note that I denote the Metric one `f`, slightly different from `op`.
 
     With more, it's `List.map op [ Metric mean; Metric max_ ]` where op can be changed,
     vs `[ op mean; op max_ ]` where you do it per every op,
