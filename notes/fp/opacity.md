@@ -191,6 +191,14 @@ let w = r.Rect.w   (* extras still accessible *)
 - `{ Rect.w = 3.; ... }` is nothing special: inside `Rect` it's just `w`,
   outside it needs the module prefix (same as `Rect.area`)
 
+**Why `type t` must stay abstract in `SHAPE`**
+
+Assume `SHAPE` has `type t = { r : float }`, and `Rect` has `type t = { r : float; h : float }`:
+
+- `print` fails first, even for `Circle`: `SHAPE with type t = a` needs an abstract `t`, specific record is not arbitrary `a`.
+- `Rect` no longer matches `SHAPE`: a record in a signature means **exactly** these fields, so `h` is an error.
+  Extra items are fine for modules (OOP), not for records (FP)
+
 **Compared to OOP**
 
 `module` = both file and class.
