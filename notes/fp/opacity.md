@@ -193,7 +193,9 @@ let w = r.Rect.w   (* extras still accessible *)
 
 A module in python is essentially an object that is polymorphic (`__all__` is the interface).
 
-An OCaml `module` is essentially a class object in python, it's like `Class.method(obj, *args, **kwargs)` in python.
+An OCaml `module` is essentially a class object in python,
+functions in it are like methods, but only called on the class,
+it's like `Class.method(obj, *args, **kwargs)` in python (think `List.map`).
 
 Note: `__init__` gets translated to `classmethod` constructor.
 
