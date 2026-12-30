@@ -193,25 +193,20 @@ x + y                (* Some 3 *)
 
 ## Existential packing (fat pointer, polymorphism)
 
-Hides the internal state and its type, but keeps the steps open.
+Hides the internal type, but keeps the steps open.
 `'s` only inside the braces, not in the result type = hidden.
 
 - Fixed set of types: use a variant.
-- Open set, callers only need the result: use a closure (default).
-- Open set, callers need the steps: use an existential.
-
-**Closure**: the operation is baked in, so all you can do is call it.  
-**Existential**: the steps stay open, so you can write new operations later.
+- Open set, one operation: use a closure.
+- Open set, many operations: use an existential.
 
 ```ocaml
 (* See the full example in existential.ml in the same repo.
    Packing lets you put metrics (mean / max) in the same list.
-   For 1 operation, there is no real difference from closures,
-   when `[op mean, op max_]` is just as concise.
+   For 1 operation, there is no real difference from closures.
 
    With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
    the former takes any op later, the latter needs a new list per op. *)
-
 type 'i metric = Metric : {
   init    : 's;
   update  : 's -> 'i -> 's;
@@ -231,14 +226,57 @@ let running (Metric m) xs =
   List.fold_left_map (fun s x -> let s = m.update s x in (s, m.compute s)) m.init xs |> snd
 ```
 
-On `[1.; 5.; 3.]`, both versions of `mean` give `3.` for `run` and `[1.; 3.; 3.]` for `running`.
+### Mixed types in one list (compared to C++)
 
-Both write each fold once. The gain: the steps are kept as data, so one `mean`
-works with every operation, and one list is enough.
-Halfway to defunctionalization: the steps are visible, but can't be printed.
+List = one element type, so wrap first.  
+C++ = object carries its methods (vtable).  
+OCaml = closure, existential, or variant if you need to read inside (otherwise types erased).
 
-Limit: this is only for operations built from the existing steps.
-A new step (e.g. `merge`) still means updating every metric.
+```cpp
+struct Hittable { virtual bool hit(Ray r) = 0; };
+struct Sphere : Hittable { ... };
+struct Plane  : Hittable { ... };
+
+// Stores pointer for polymorphism, because Hittable is virtual,
+// it either doesn't compile or slices the data, which is not what you want.
+vector<shared_ptr<Hittable>> world = { sphere, plane };
+// hit is looked up on the object.
+obj->hit(r);
+```
+
+The closure way (enough here, since `hit` is the only operation):
+
+```ocaml
+type hittable = ray -> bool     (* one method = function type *)
+let sphere center radius : hittable = fun r -> ...
+let plane y : hittable = fun r -> ...
+
+let world : hittable list = [ sphere c 0.5; plane 0. ]
+```
+
+The existential way (= C++ fat pointer, worth it with more operations):
+
+```ocaml
+module type HITTABLE = sig
+  type t
+  val hit : t -> ray -> bool
+end
+
+module Sphere = struct type t = { center : vec3; radius : float }  let hit s r = ... end
+module Plane  = struct type t = { y : float }                      let hit p r = ... end
+
+(* object + its module, 'a is hidden *)
+type hittable = Hittable : (module HITTABLE with type t = 'a) * 'a -> hittable
+
+let world : hittable list = [
+  Hittable ((module Sphere), { center = c; radius = 0.5 });
+  Hittable ((module Plane),  { y = 0. });
+]
+
+let hit r (Hittable ((module M), obj)) = M.hit obj r     (* M picks hit *)
+
+List.map (hit r) world
+```
 
 ## Lens
 
@@ -284,58 +322,6 @@ let rec infer (e : line expr) : ty expr =
   | Add (a, b) ->
     let a = infer a and b = infer b in
     { ann = (if a.ann = b.ann then a.ann else TFloat); node = Add (a, b) }
-```
-
-## Mixed types in one list
-
-List = one element type, so wrap first.  
-C++ = object carries its methods (vtable).  
-OCaml = closure, or variant if you need to read inside (otherwise types erased).
-
-```cpp
-struct Hittable { virtual bool hit(Ray r) = 0; };
-struct Sphere : Hittable { ... };
-struct Plane  : Hittable { ... };
-
-// Stores pointer for polymorphism, because Hittable is virtual,
-// it either doesn't compile or slices the data, which is not what you want.
-vector<shared_ptr<Hittable>> world = { sphere, plane };
-// hit is looked up on the object.
-obj->hit(r);
-```
-
-The closure way (1 type):
-
-```ocaml
-type hittable = ray -> bool     (* one method = function type *)
-let sphere center radius : hittable = fun r -> ...
-let plane y : hittable = fun r -> ...
-
-let world : hittable list = [ sphere c 0.5; plane 0. ]
-```
-
-The "C++" way of fat pointer:
-
-```ocaml
-module type HITTABLE = sig
-  type t
-  val hit : t -> ray -> bool
-end
-
-module Sphere = struct type t = { center : vec3; radius : float }  let hit s r = ... end
-module Plane  = struct type t = { y : float }                      let hit p r = ... end
-
-(* object + its module, 'a is hidden *)
-type hittable = Hittable : (module HITTABLE with type t = 'a) * 'a -> hittable
-
-let world : hittable list = [
-  Hittable ((module Sphere), { center = c; radius = 0.5 });
-  Hittable ((module Plane),  { y = 0. });
-]
-
-let hit r (Hittable ((module M), obj)) = M.hit obj r     (* M picks hit *)
-
-List.map (hit r) world
 ```
 
 ## Modules
