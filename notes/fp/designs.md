@@ -216,7 +216,8 @@ let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float l
     Existential needs `[ Metric mean; Metric max_ ] |> List.map op`,
     which is not fewer words.
 
-    With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
+    With more, it's `List.map op [ Metric mean; Metric max_ ]` where op can be changed,
+    vs `[ op mean; op max_ ]` where you do it per every op,
     the former takes any op later, the latter needs a new list per op. *)
 type 'i metric = Metric : {
   init    : 's;
