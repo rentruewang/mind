@@ -11,6 +11,29 @@ and you need to explicitly call the function associated with it (no methods).
 So this page shows an example showing a "spectrum" from transparency to opaque,
 then finally to `module`, the official way of polymorphism.
 
+!!! note
+
+    FP can afford to be more transparent because of no mutable state.
+    This means you don't need to restrict access because users can't damage your data.
+
+!!! tip
+
+    To myself:
+
+    As an OOP programming new to FP, even though I use frozen dataclasses often,
+    right now I "instinctively" hide behavior behind functions (both init & behavior),
+    when writing new codebases, because I anticipate changes and want to be flexible.
+
+    This is not needed.
+
+    An `Init x` constructor is essentially same as `init x`, so doing the latter
+    only makes you do one extra (clunkier) line when you can do the previous.
+
+    I do random big refactors just becauase I don't like the names anyways,
+    this is not worse that that. Things can always be changed later. Relax.
+    I also do changes from fields --> properties / functions often,
+    hiding a field from a variant is no different than that.
+
 ## OCaml specific
 
 **Visibility (`.mli`)**
@@ -191,6 +214,14 @@ let w = r.Rect.w   (* extras still accessible *)
 - `{ Rect.w = 3.; ... }` is nothing special: inside `Rect` it's just `w`,
   outside it needs the module prefix (same as `Rect.area`)
 
+**Why `type t` must stay abstract in `SHAPE`**
+
+Assume `SHAPE` has `type t = { r : float }`, and `Rect` has `type t = { r : float; h : float }`:
+
+- `print` fails first, even for `Circle`: `SHAPE with type t = a` needs an abstract `t`, specific record is not arbitrary `a`.
+- `Rect` no longer matches `SHAPE`: a record in a signature means **exactly** these fields, so `h` is an error.
+  Extra items are fine for modules (OOP), not for records (FP)
+
 **Compared to OOP**
 
 `module` = both file and class.
@@ -204,7 +235,9 @@ it's like `Class.method(obj, *args, **kwargs)` in python (think `List.map`).
 Here: `Shape` (defined by `shape.ml`) is the file module (`shape.py`), and `Circle` / `Rect` map to classes (`shape.Circle, shape.Rect`).
 Since in OCaml modules are both file and classes, you can have a `circle.ml` / `rect.ml` defining `t` `area` `describe` each.
 
-Note: `__init__` gets translated to `classmethod` constructor.
+!!! note
+
+    `__init__` gets translated to `classmethod` constructor.
 
 **Mixing in one list**: modules can go in one list, because modules are polymorphic, and `t` is hidden by `: SHAPE`,
 since `t` is erased at runtime, and no contract saying how others can access.
@@ -223,7 +256,10 @@ This is **existential packing**: `'a` is hidden, only `packed` is left (see the 
 
 Circle and rect are erased, but both are pointers, and pointers have a fixed size, so it's the same offset.
 The compiler verifies it's correct for every type placeholder `'a`, so it's allowed.
-Note: this is a fat pointer.
+
+!!! note
+
+    This is a fat pointer.
 
 ```ocaml
 (* fat pointer: module + data *)

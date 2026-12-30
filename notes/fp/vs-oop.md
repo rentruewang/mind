@@ -209,3 +209,30 @@ which have the problems mentioned above.
 This means it might have been clearer written in an OOP fashion.
 
 Scala I think did a very good job of mixing. When I was reading spark's source code (specifically the sql compiler part), I noticed that even though a lot of matching take place in the code, the intermediate representation is alwasy to some very well defined / used types like `SparkPlan`, probably due to Scala's OOP support.
+
+## No inheritance
+
+FP modules have no parent class, so there's no implicit reuse through `super()`. Data operations are reused explicitly: redefine them in each module, or `include` them.
+
+```ocaml
+module Account = struct
+  type t = { id : int; balance : float }
+  let deposit x a = { a with balance = a.balance +. x }
+  let withdraw x a = { a with balance = a.balance -. x }
+end
+
+module Savings = struct
+  include Account                       (* explicit reuse *)
+  let withdraw x a =                    (* no overdraft *)
+    if x > a.balance then invalid_arg "insufficient funds"
+    else Account.withdraw x a           (* not super() *)
+end
+
+module Checking = struct
+  include Account
+  let overdraft = 500.
+  let withdraw x a =                    (* overdraft up to 500 *)
+    if x > a.balance +. overdraft then invalid_arg "over limit"
+    else Account.withdraw x a
+end
+```

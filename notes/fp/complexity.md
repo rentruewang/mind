@@ -27,7 +27,7 @@ and no need to look at its internals.
 This is why even though FP's functions are basically type erased,
 you don't worry about them because their opacity is still safe.
 
-Whereas an opaque object in OOP can do copmlex behavior on its own,
+Whereas an opaque object in OOP can do complex behavior on its own,
 you might also need to track state changes due to lack of purity.
 
 When global data are immutable, every change is local,

@@ -37,6 +37,29 @@ let name = function
 
 Limit: `Custom` only has the functions in its record.
 
+## Defunctionalization
+
+Partial application --> data class (so you can print it).  
+Captured variables --> fields.  
+Function body --> branch in `apply`.
+
+```ocaml
+(* before: closure *)
+let clamp low high = fun t -> ...
+
+(* after: data + apply *)
+type init =
+  | Constant of float
+  | Clamp of { low : float; high : float }
+
+let apply init t =
+  match init with
+  | Constant v          -> ...
+  | Clamp { low; high } -> ...
+```
+
+Limit: fixed set of cases.
+
 ## Strategy (tagless final)
 
 Strategy = dictionary / record passing (dictionary = record of functions)
@@ -59,12 +82,16 @@ unit_range check   (* checks a tensor *)
 unit_range show    (* prints the spec *)
 ```
 
+---
+
 ## Open recursion
 
 `fib self` = `self.fib` in OOP.  
 `plain` = the override class.  
 `fib plain n` = `plain.fib(n)`.  
 `self` = what the inner calls do (log, cache, skip).
+
+In an OOP subclass, subclass implementation defines whether or not to recurse as well.
 
 ```ocaml
 let fib self n =
@@ -128,28 +155,7 @@ let some x = fun ~on_none:_ ~on_some -> on_some x
 none     ~on_none:"empty" ~on_some:string_of_int   (* "empty" *)
 ```
 
-## Defunctionalization
-
-Partial application → data class (so you can print it).  
-Captured variables → fields.  
-Function body → branch in `apply`.
-
-```ocaml
-(* before: closure *)
-let clamp low high = fun t -> ...
-
-(* after: data + apply *)
-type init =
-  | Constant of float
-  | Clamp of { low : float; high : float }
-
-let apply init t =
-  match init with
-  | Constant v          -> ...
-  | Clamp { low; high } -> ...
-```
-
-Limit: fixed set of cases.
+---
 
 ## Free monad
 
@@ -191,6 +197,8 @@ and+ y = Some 2 in
 x + y                (* Some 3 *)
 ```
 
+---
+
 ## Existential packing (fat pointer, polymorphism)
 
 Hides the internal state and its type, but keeps the steps open.
@@ -200,18 +208,27 @@ Hides the internal state and its type, but keeps the steps open.
 - Open set, callers only need the result: use a closure (default).
 - Open set, callers need the steps: use an existential.
 
-**Closure**: the operation is baked in, so all you can do is call it.  
+**Closure**: the fold is baked in, so all you can do is call it.
+
+```ocaml
+let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float list -> float *)
+```
+
 **Existential**: the steps stay open, so you can write new operations later.
 
 ```ocaml
 (* See the full example in existential.ml in the same repo.
-   Packing lets you put metrics (mean / max) in the same list.
-   For 1 operation, there is no real difference from closures,
-   when `[op mean, op max_]` is just as concise.
+    Packing lets you put metrics (mean / max) in the same list.
 
-   With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
-   the former takes any op later, the latter needs a new list per op. *)
+    Assume `mean`, `max_` have different type args, they cannot go in a list.
+    For 1 operation, closure is superior: `[ op mean; op max_ ]`.
+    Existential needs `[ Metric mean; Metric max_ ] |> List.map f`,
+    longer, needs type definitions, and still needs to define an `f`.
+    Note that I denote the Metric one `f`, slightly different from `op`.
 
+    With more, it's `List.map op [ Metric mean; Metric max_ ]` where op can be changed,
+    vs `[ op mean; op max_ ]` where you do it per every op,
+    the former takes any op later, the latter needs a new list per op. *)
 type 'i metric = Metric : {
   init    : 's;
   update  : 's -> 'i -> 's;
@@ -231,20 +248,74 @@ let running (Metric m) xs =
   List.fold_left_map (fun s x -> let s = m.update s x in (s, m.compute s)) m.init xs |> snd
 ```
 
-On `[1.; 5.; 3.]`, both versions of `mean` give `3.` for `run` and `[1.; 3.; 3.]` for `running`.
+On `[1.; 5.; 3.]`, `run mean` gives `3.` and `running mean` gives `[1.; 3.; 3.]`.
 
-Both write each fold once. The gain: the steps are kept as data, so one `mean`
-works with every operation, and one list is enough.
-Halfway to defunctionalization: the steps are visible, but can't be printed.
+With closures, `running` means adding a second closure to every metric,
+or re-running `mean_c` on every prefix (O(n^2)).
 
 Limit: this is only for operations built from the existing steps.
 A new step (e.g. `merge`) still means updating every metric.
 
+**Mixed types in one list**
+
+List = one element type, so wrap first.  
+C++ = object carries its methods (vtable).  
+OCaml = closure, existential, or variant if you need to read inside (otherwise types erased).
+
+```cpp
+struct Hittable { virtual bool hit(Ray r) = 0; };
+struct Sphere : Hittable { ... };
+struct Plane  : Hittable { ... };
+
+// Stores pointer for polymorphism, because Hittable is virtual,
+// it either doesn't compile or slices the data, which is not what you want.
+vector<shared_ptr<Hittable>> world = { sphere, plane };
+// hit is looked up on the object.
+obj->hit(r);
+```
+
+The closure way (1 type):
+
+```ocaml
+type hittable = ray -> bool     (* one method = function type *)
+let sphere center radius : hittable = fun r -> ...
+let plane y : hittable = fun r -> ...
+
+let world : hittable list = [ sphere c 0.5; plane 0. ]
+```
+
+The "C++" way of fat pointer:
+
+```ocaml
+module type HITTABLE = sig
+  type t
+  val hit : t -> ray -> bool
+end
+
+module Sphere = struct type t = { center : vec3; radius : float }  let hit s r = ... end
+module Plane  = struct type t = { y : float }                      let hit p r = ... end
+
+(* existential: object + its module, 'a is hidden (shows as $a) *)
+type hittable = Hittable : (module HITTABLE with type t = 'a) * 'a -> hittable
+
+let world : hittable list = [
+  Hittable ((module Sphere), { center = c; radius = 0.5 });
+  Hittable ((module Plane),  { y = 0. });
+]
+
+(* M picks hit. obj : $a, M.t = $a, M.hit : $a -> ray -> bool *)
+let hit r (Hittable ((module M), obj)) = M.hit obj r
+
+List.map (hit r) world
+```
+
+---
+
 ## Lens
 
 Getter + setter for a nested field.  
-FP data is usually simple → not needed.  
-Complicated, nested data → use this.  
+FP data is usually simple --> not needed.  
+Complicated, nested data --> use this.  
 `set` = copy with one part changed (data is immutable).
 
 ```ocaml
@@ -286,58 +357,6 @@ let rec infer (e : line expr) : ty expr =
     { ann = (if a.ann = b.ann then a.ann else TFloat); node = Add (a, b) }
 ```
 
-## Mixed types in one list
-
-List = one element type, so wrap first.  
-C++ = object carries its methods (vtable).  
-OCaml = closure, or variant if you need to read inside (otherwise types erased).
-
-```cpp
-struct Hittable { virtual bool hit(Ray r) = 0; };
-struct Sphere : Hittable { ... };
-struct Plane  : Hittable { ... };
-
-// Stores pointer for polymorphism, because Hittable is virtual,
-// it either doesn't compile or slices the data, which is not what you want.
-vector<shared_ptr<Hittable>> world = { sphere, plane };
-// hit is looked up on the object.
-obj->hit(r);
-```
-
-The closure way (1 type):
-
-```ocaml
-type hittable = ray -> bool     (* one method = function type *)
-let sphere center radius : hittable = fun r -> ...
-let plane y : hittable = fun r -> ...
-
-let world : hittable list = [ sphere c 0.5; plane 0. ]
-```
-
-The "C++" way of fat pointer:
-
-```ocaml
-module type HITTABLE = sig
-  type t
-  val hit : t -> ray -> bool
-end
-
-module Sphere = struct type t = { center : vec3; radius : float }  let hit s r = ... end
-module Plane  = struct type t = { y : float }                      let hit p r = ... end
-
-(* object + its module, 'a is hidden *)
-type hittable = Hittable : (module HITTABLE with type t = 'a) * 'a -> hittable
-
-let world : hittable list = [
-  Hittable ((module Sphere), { center = c; radius = 0.5 });
-  Hittable ((module Plane),  { y = 0. });
-]
-
-let hit r (Hittable ((module M), obj)) = M.hit obj r     (* M picks hit *)
-
-List.map (hit r) world
-```
-
 ## Modules
 
 `module type VEC` = interface.  
@@ -352,5 +371,5 @@ let f (v : int Vec.t) = Vec.get v 0
 let g (module V : VEC) ... = let v = ... in V.get v 0
 ```
 
-`v` carries no methods → `Vec.t` and `Slow.t` can't share a list (wrap in a record of functions).  
+`v` carries no methods --> `Vec.t` and `Slow.t` can't share a list (wrap in a record of functions).  
 Types erased, modules not (`V` = record of functions at runtime).

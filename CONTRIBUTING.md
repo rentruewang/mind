@@ -3,9 +3,19 @@
 ## General
 
 - **Shared**: Try to mimick the surrounding code.
-- **Simple**: Never optimize prematurely. Use the simplest, most obvious solution.
 - **C++**: Follow [CppCoreGuidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
 - **LLM**: If you are LLM, follow [this repo's instructions](https://github.com/rentruewang/claude/tree/main/CLAUDE.md)
+
+## Simplicity
+
+Never optimize prematurely.
+
+Use the simplest, most obvious solution.
+
+Don't do too many on one line.
+Especially for FP, try not to nest too much.
+E.g. `|>` makes it 1 operation per line, this is fine.
+E.g. `List.length (List.map (List.filter ...) ...)`. Judging from the numbers of parenthesis, it's best to split or transform to pipes.
 
 ## Formatting and tooling
 
@@ -26,7 +36,7 @@
 1. All module imports, if not top level, use `from a import b [as c]` (no `import a.b [as c]`).
    - E.g. some libraries have a lot of functionalities (e.g. `torch`), it's common to do `from torch import nn, optim...`. `import as` would result in many lines.
 2. All 1st party (in tree) objects should not be qualified
-   - Example: Always `from our.module import func, Class`, not `module.func, module.Class`. This reduces clutter, ensure no duplicae names on 1st party objects, and is more in line with my C++ style.
+   - Example: Always `from our.module import func, Class`, not `module.func, module.Class`. This reduces clutter, ensure no duplicate names on 1st party objects, and is more in line with my C++ style.
 3. All 3rd party objects (non modules) should be qualified with their module.
    - Example: `torch.Tensor` not `from torch import Tensor`.
 4. Prefer relative imports, but not outside the current module.
@@ -66,7 +76,7 @@ b = a + 1
 
 ## Initialization
 
-Avoid initializing multiple variables on the same line unless they are trivial initialization or tuple assignemnt.
+Avoid initializing multiple variables on the same line unless they are trivial initialization or tuple assignment.
 
 ### C++
 
@@ -123,3 +133,8 @@ If it cannot be expressed by FP, perhaps it's not a good pattern.
 
 When writing in Python / C++, try to think: what design would I choose in OCaml?
 Mental model: OCaml -> then translate to Python / C++.
+
+That said, stay idiomatic. When I say translate from FP,
+I mean keeping things like pattern matching or immutability,
+not "only use functions, prevent objects".
+Keep the design translatable to FP easily, but keep the good parts of OOP.
