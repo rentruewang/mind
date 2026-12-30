@@ -190,20 +190,29 @@ let+ x = Some 1
 and+ y = Some 2 in
 x + y                (* Some 3 *)
 ```
-
 ## Existential packing (fat pointer, polymorphism)
 
-Hides the internal type, but keeps the steps open.
+Hides the internal state and its type, but keeps the steps open.
 `'s` only inside the braces, not in the result type = hidden.
 
 - Fixed set of types: use a variant.
-- Open set, one operation: use a closure.
-- Open set, many operations: use an existential.
+- Open set, callers only need the result: use a closure (default).
+- Open set, callers need the steps: use an existential.
+
+**Closure**: the fold is baked in, so all you can do is call it.
+
+```ocaml
+let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float list -> float *)
+```
+
+**Existential**: the steps stay open, so you can write new operations later.
 
 ```ocaml
 (* See the full example in existential.ml in the same repo.
    Packing lets you put metrics (mean / max) in the same list.
-   For 1 operation, there is no real difference from closures.
+
+   For 1 operation, there is no real difference from closures,
+   when `[ op mean; op max_ ]` is just as concise.
 
    With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
    the former takes any op later, the latter needs a new list per op. *)
@@ -226,11 +235,19 @@ let running (Metric m) xs =
   List.fold_left_map (fun s x -> let s = m.update s x in (s, m.compute s)) m.init xs |> snd
 ```
 
-### Mixed types in one list (compared to C++)
+On `[1.; 5.; 3.]`, `run mean` gives `3.` and `running mean` gives `[1.; 3.; 3.]`.
+
+With closures, `running` means adding a second closure to every metric,
+or re-running `mean_c` on every prefix (O(n²)).
+
+Limit: this is only for operations built from the existing steps.
+A new step (e.g. `merge`) still means updating every metric.
+
+### Mixed types in one list
 
 List = one element type, so wrap first.  
 C++ = object carries its methods (vtable).  
-OCaml = closure, existential, or variant if you need to read inside (otherwise types erased).
+OCaml = closure, or variant if you need to read inside (otherwise types erased).
 
 ```cpp
 struct Hittable { virtual bool hit(Ray r) = 0; };
@@ -244,7 +261,7 @@ vector<shared_ptr<Hittable>> world = { sphere, plane };
 obj->hit(r);
 ```
 
-The closure way (enough here, since `hit` is the only operation):
+The closure way (1 type):
 
 ```ocaml
 type hittable = ray -> bool     (* one method = function type *)
@@ -254,7 +271,7 @@ let plane y : hittable = fun r -> ...
 let world : hittable list = [ sphere c 0.5; plane 0. ]
 ```
 
-The existential way (= C++ fat pointer, worth it with more operations):
+The "C++" way of fat pointer:
 
 ```ocaml
 module type HITTABLE = sig
