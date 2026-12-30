@@ -197,6 +197,8 @@ An OCaml `module` is essentially a class object in python,
 functions in it are like methods, but only called on the class,
 it's like `Class.method(obj, *args, **kwargs)` in python (think `List.map`).
 
+Here: `SHAPE` is the file module, and `Circle` / `Rect` map to classes
+
 Note: `__init__` gets translated to `classmethod` constructor.
 
 **Mixing in one list**: modules can go in one list, because modules are polymorphic, and `t` is hidden by `: SHAPE`,
