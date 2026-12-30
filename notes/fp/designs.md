@@ -212,7 +212,7 @@ let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float l
    Packing lets you put metrics (mean / max) in the same list.
 
    For 1 operation, closure is superior: `[ op mean; op max_ ]`.
-   Existential needs `[ Metric mean; Metric max_ ]` + `List.map op`,
+   Existential needs `[ Metric mean; Metric max_ ] |> List.map op`,
    which is not fewer words.
 
    With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
