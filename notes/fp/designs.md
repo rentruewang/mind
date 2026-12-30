@@ -39,9 +39,9 @@ Limit: `Custom` only has the functions in its record.
 
 ## Defunctionalization
 
-Partial application → data class (so you can print it).  
-Captured variables → fields.  
-Function body → branch in `apply`.
+Partial application --> data class (so you can print it).  
+Captured variables --> fields.  
+Function body --> branch in `apply`.
 
 ```ocaml
 (* before: closure *)
@@ -250,7 +250,7 @@ let running (Metric m) xs =
 On `[1.; 5.; 3.]`, `run mean` gives `3.` and `running mean` gives `[1.; 3.; 3.]`.
 
 With closures, `running` means adding a second closure to every metric,
-or re-running `mean_c` on every prefix (O(n²)).
+or re-running `mean_c` on every prefix (O(n^2)).
 
 Limit: this is only for operations built from the existing steps.
 A new step (e.g. `merge`) still means updating every metric.
@@ -313,8 +313,8 @@ List.map (hit r) world
 ## Lens
 
 Getter + setter for a nested field.  
-FP data is usually simple → not needed.  
-Complicated, nested data → use this.  
+FP data is usually simple --> not needed.  
+Complicated, nested data --> use this.  
 `set` = copy with one part changed (data is immutable).
 
 ```ocaml
@@ -370,5 +370,5 @@ let f (v : int Vec.t) = Vec.get v 0
 let g (module V : VEC) ... = let v = ... in V.get v 0
 ```
 
-`v` carries no methods → `Vec.t` and `Slow.t` can't share a list (wrap in a record of functions).  
+`v` carries no methods --> `Vec.t` and `Slow.t` can't share a list (wrap in a record of functions).  
 Types erased, modules not (`V` = record of functions at runtime).
