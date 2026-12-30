@@ -209,14 +209,15 @@ let mean_c xs = List.fold_left (+.) 0. xs /. float (List.length xs)   (* float l
 
 ```ocaml
 (* See the full example in existential.ml in the same repo.
-   Packing lets you put metrics (mean / max) in the same list.
+    Packing lets you put metrics (mean / max) in the same list.
 
-   For 1 operation, closure is superior: `[ op mean; op max_ ]`.
-   Existential needs `[ Metric mean; Metric max_ ] |> List.map op`,
-   which is not fewer words.
+    Assume `mean`, `max_` have different type args, they cannot go in a list.
+    For 1 operation, closure is superior: `[ op mean; op max_ ]`.
+    Existential needs `[ Metric mean; Metric max_ ] |> List.map op`,
+    which is not fewer words.
 
-   With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
-   the former takes any op later, the latter needs a new list per op. *)
+    With more, it's `List.map op [ mean; max_ ]` vs `[ op mean; op max_ ]`:
+    the former takes any op later, the latter needs a new list per op. *)
 type 'i metric = Metric : {
   init    : 's;
   update  : 's -> 'i -> 's;
@@ -248,7 +249,7 @@ A new step (e.g. `merge`) still means updating every metric.
 
 List = one element type, so wrap first.  
 C++ = object carries its methods (vtable).  
-OCaml = closure, or variant if you need to read inside (otherwise types erased).
+OCaml = closure, existential, or variant if you need to read inside (otherwise types erased).
 
 ```cpp
 struct Hittable { virtual bool hit(Ray r) = 0; };
@@ -291,7 +292,7 @@ let world : hittable list = [
   Hittable ((module Plane),  { y = 0. });
 ]
 
-(* M picks hit. obj : $a, M.t = $a, M.hit = $a -> ray -> bool *)
+(* M picks hit. obj : $a, M.t = $a, M.hit : $a -> ray -> bool *)
 let hit r (Hittable ((module M), obj)) = M.hit obj r 
 
 List.map (hit r) world
