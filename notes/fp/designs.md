@@ -190,6 +190,7 @@ let+ x = Some 1
 and+ y = Some 2 in
 x + y                (* Some 3 *)
 ```
+
 ## Existential packing (fat pointer, polymorphism)
 
 Hides the internal state and its type, but keeps the steps open.
@@ -294,7 +295,7 @@ let world : hittable list = [
 ]
 
 (* M picks hit. obj : $a, M.t = $a, M.hit : $a -> ray -> bool *)
-let hit r (Hittable ((module M), obj)) = M.hit obj r 
+let hit r (Hittable ((module M), obj)) = M.hit obj r
 
 List.map (hit r) world
 ```
