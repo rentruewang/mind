@@ -197,22 +197,18 @@ An OCaml `module` is essentially a class object in python, it's like `Class.meth
 
 Note: `__init__` gets translated to `classmethod` constructor.
 
-**Mixing in one list**: put the data inside the module, hide its type
+**Mixing in one list**: modules can go in one list, because modules are polymorphic, and `t` is hidden by `: SHAPE`,
+since `t` is erased at runtime, and no contract saying how others can access.
 
 ```ocaml
-module type PACKED = sig
-  include SHAPE
-  val data : t
-end
+(* modules: functions only, add `val data : t` to SHAPE to carry data *)
+let modules = [ (module Circle : SHAPE); (module Rect : SHAPE) ]
 
-let shapes = [   (* (module PACKED) list *)
-  (module struct include Circle let data = c end : PACKED);
-  (module struct include Rect let data = r end : PACKED);
-]
-let () = List.iter (fun (module P : PACKED) -> print (module P) P.data) shapes
+(* day 4 style record + data: cast to any first, but Any means no recover data. *)
+type 'a shape = { area : 'a -> float; data : 'a }
+type any = Any : 'a shape -> any
+let shapes = [ Any { area = Circle.area; data = c }; Any { area = Rect.area; data = r } ]
 ```
-
-- Like an upcast: extras no longer accessible from the list
 
 **Dispatch**
 
