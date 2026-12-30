@@ -37,6 +37,29 @@ let name = function
 
 Limit: `Custom` only has the functions in its record.
 
+## Defunctionalization
+
+Partial application → data class (so you can print it).  
+Captured variables → fields.  
+Function body → branch in `apply`.
+
+```ocaml
+(* before: closure *)
+let clamp low high = fun t -> ...
+
+(* after: data + apply *)
+type init =
+  | Constant of float
+  | Clamp of { low : float; high : float }
+
+let apply init t =
+  match init with
+  | Constant v          -> ...
+  | Clamp { low; high } -> ...
+```
+
+Limit: fixed set of cases.
+
 ## Strategy (tagless final)
 
 Strategy = dictionary / record passing (dictionary = record of functions)
@@ -133,29 +156,6 @@ none     ~on_none:"empty" ~on_some:string_of_int   (* "empty" *)
 ```
 
 ---
-
-## Defunctionalization
-
-Partial application → data class (so you can print it).  
-Captured variables → fields.  
-Function body → branch in `apply`.
-
-```ocaml
-(* before: closure *)
-let clamp low high = fun t -> ...
-
-(* after: data + apply *)
-type init =
-  | Constant of float
-  | Clamp of { low : float; high : float }
-
-let apply init t =
-  match init with
-  | Constant v          -> ...
-  | Clamp { low; high } -> ...
-```
-
-Limit: fixed set of cases.
 
 ## Free monad
 
