@@ -59,6 +59,8 @@ unit_range check   (* checks a tensor *)
 unit_range show    (* prints the spec *)
 ```
 
+---
+
 ## Open recursion
 
 `fib self` = `self.fib` in OOP.  
@@ -130,6 +132,8 @@ let some x = fun ~on_none:_ ~on_some -> on_some x
 none     ~on_none:"empty" ~on_some:string_of_int   (* "empty" *)
 ```
 
+---
+
 ## Defunctionalization
 
 Partial application → data class (so you can print it).  
@@ -192,6 +196,8 @@ let+ x = Some 1
 and+ y = Some 2 in
 x + y                (* Some 3 *)
 ```
+
+---
 
 ## Existential packing (fat pointer, polymorphism)
 
@@ -301,6 +307,8 @@ let hit r (Hittable ((module M), obj)) = M.hit obj r
 
 List.map (hit r) world
 ```
+
+---
 
 ## Lens
 
