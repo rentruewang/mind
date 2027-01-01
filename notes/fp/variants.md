@@ -5,8 +5,10 @@
 OCaml: wrap the int. Can't mix IDs, but must unpack and rewrap every time.
 
 ```ocaml
-type user_id  = User_id of int [@@unboxed]   (* unboxed: same as plain int at runtime, no allocation *)
-type order_id = Order_id of int              (* boxed: extra allocation *)
+(* unboxed: same as plain int at runtime, no allocation *)
+type user_id  = User_id of int [@@unboxed]
+(* boxed: extra allocation *)
+type order_id = Order_id of int
 
 let find_user (User_id id) = Printf.printf "user %d\n" id
 let next (User_id id) = User_id (id + 1)   (* unpack, add, rewrap *)
@@ -111,7 +113,8 @@ let _ = A.f D   (* compiles, returns "unknown" *)
 
 ## Polymorphic variants
 
-Biggest advantage: tags are open by default. Any tag can be used anywhere, no declaration or import needed. Functions are still closed: they only accept the tags they match (unless `_`).
+Biggest advantage: tags are open by default. Any tag can be used anywhere, no declaration or import needed.
+Functions are still closed: they only accept the tags they match (unless `_`).
 
 ```ocaml
 A.f `A     (* polymorphic: just write the tag, belongs to no module *)
