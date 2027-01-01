@@ -7,8 +7,7 @@ type size_or_value = Size of int | Found of int
 let ( let@ ) x f = match x with Found _ as f -> f | Size size -> f size
 
 let rec find k = function
-  (* Used in the condition later.
-      If k <= 0 it's already found anyways, so don't care. *)
+  (* If k <= 0 it's already found anyways, so don't care. *)
   | _ when k <= 0 -> Size k
   | Leaf -> Size 0
   | Node (left, value, right) ->
