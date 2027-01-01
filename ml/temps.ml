@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 let daily_temps temps =
   (* Monotonic stack: pop until strictly warmer than [temp]. *)
   let rec drop temp = function
