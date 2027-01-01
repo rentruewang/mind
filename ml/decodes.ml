@@ -40,11 +40,5 @@ let rec build_string list : string * ch list =
       let result = List.init a (fun _ -> finished) |> String.concat "" in
       (result, others) *)
 
-let rec build_until_done list =
-  match build_string list with
-  | s, [] -> s
-  | s, some -> s ^ build_until_done some
-
 let decode_string (s : string) : string =
-  let list = String.to_seq s |> List.of_seq |> convert in
-  build_until_done list
+  String.to_seq s |> List.of_seq |> convert |> build_string |> fst
