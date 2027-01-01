@@ -11,11 +11,11 @@ let rec convert = function
   | [] -> []
   | x :: rest -> convert_one x :: convert rest
 
-let rec build_string = function
+(* let rec build_string = function
   | [] -> ""
   | Char c :: rest -> String.make 1 c ^ build_string rest
   | Num a :: Num b :: rest -> build_string @@ (Num ((10 * a) + b) :: rest)
-  | Num a :: rest -> build_string
+  | Num a :: rest -> build_string *)
 
 let decode_string (s : string) : string =
   let list = String.to_seq s |> List.of_seq |> convert in
