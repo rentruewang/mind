@@ -27,14 +27,11 @@ let rec build_string list : string * ch list =
   | Char c :: rest ->
       let finished, others = build_string rest in
       (String.make 1 c ^ finished, others)
-  | Num a :: others -> (
-      match others with
-      | Num b :: rest -> build_string @@ (Num ((10 * a) + b) :: rest)
-      | rest ->
-          let finished, others = build_string rest in
-          let result = List.init a (fun _ -> finished) |> String.concat "" in
-          (result, others)
-      | _ -> failwith "Impossible")
+  | Num a :: Num b :: rest -> build_string @@ (Num ((10 * a) + b) :: rest)
+  | Num a :: rest ->
+      let finished, others = build_string rest in
+      let result = List.init a (fun _ -> finished) |> String.concat "" in
+      (result, others)
 
 let rec build_until_done list =
   match build_string list with
