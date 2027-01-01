@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 module Env = Map.Make (String)
 
 type expr =

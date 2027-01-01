@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 (* Demonstration of nested loops (without damaging signature) *)
 
 (* let ( let* ) x f = List.concat_map f x translates to for ... if append,

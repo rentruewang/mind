@@ -1,6 +1,6 @@
 (library
  (name mind)
- (modules brackets diff gol regex trie circle existential))
+ (modules brackets diff gol regex trie circle existential temps))
 
 (executable
  (name lazy_evals)

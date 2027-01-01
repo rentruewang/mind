@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 type ch = Char of char | Any | Star
 
 let rec chars = function

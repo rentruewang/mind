@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 type change = Keep of string | Remove of string | Add of string
 
 let diff (before : string list) (after : string list) : change list =

@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 type ('s, 'i) steps = {
   init : 's;
   update : 's -> 'i -> 's;
