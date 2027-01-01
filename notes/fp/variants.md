@@ -1,4 +1,4 @@
-# OCaml variants handoff
+# OCaml variants
 
 ## Single-constructor variant (newtype pattern)
 
@@ -36,6 +36,27 @@ Operator overloading hides the unpacking. Written per type. New name, since rede
 ```ocaml
 type money = Money of int
 let ( +: ) (Money a) (Money b) = Money (a + b)
+```
+
+### Alt: `private int`
+
+One-way alias, instead of a variant. Reads as int with `:>`, no unpacking. Create only through the module, so `make` can validate.
+
+```ocaml
+module Age : sig
+  type t = private int   (* outside: t -> int only *)
+  val make : int -> t
+  val next : t -> t
+end = struct
+  type t = int           (* inside: plain int *)
+  let make n = if n < 0 then failwith "negative" else n
+  let next a = a + 1     (* no unpack, no rewrap *)
+end
+
+let a = Age.make 30
+let n = (a :> int) + 1   (* ok: t -> int *)
+let b = Age.make n       (* int -> t: only via make *)
+(* (n :> Age.t)             compile error *)
 ```
 
 ## Keeping variants flexible
