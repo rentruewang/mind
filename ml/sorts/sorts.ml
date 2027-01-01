@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 (* Honestly a function (record if I group) would be better (a function of 'a -> 'a -> int),
     because inference takes care of the types so you can write just `let sort cmp xs`.
 

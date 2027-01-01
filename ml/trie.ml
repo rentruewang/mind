@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 module Char_map = Map.Make (Char)
 
 type trie = { is_word : bool; next : trie Char_map.t }

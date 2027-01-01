@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 type dir = North | East | South | West
 type robot = { x : int; y : int; dir : dir }
 

@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 let call_and_print number = print_endline number
 
 let () =

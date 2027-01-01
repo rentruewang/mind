@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 (* # is_balanced "([]{})";;
 - : bool = true
 # is_balanced "a(b)c";;

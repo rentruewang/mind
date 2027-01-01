@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 let ( let* ) x f = List.concat_map f x
 
 let step (grid : string list) : string list =
