@@ -8,6 +8,9 @@
 
 ## Simplicity
 
+Do 1 thing for each component.
+Each component should be modular (reduce coupling).
+
 Never optimize prematurely.
 
 Use the simplest, most obvious solution.
