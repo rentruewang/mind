@@ -5,8 +5,8 @@
 OCaml: wrap the int. Can't mix IDs, but must unpack and rewrap every time.
 
 ```ocaml
-type user_id  = User_id of int
-type order_id = Order_id of int
+type user_id  = User_id of int [@@unboxed]   (* unboxed: same as plain int at runtime, no allocation *)
+type order_id = Order_id of int              (* boxed: extra allocation *)
 
 let find_user (User_id id) = Printf.printf "user %d\n" id
 let next (User_id id) = User_id (id + 1)   (* unpack, add, rewrap *)
