@@ -1,6 +1,16 @@
 (library
  (name mind)
- (modules brackets diff gol regex trie circle existential temps decodes))
+ (modules
+  brackets
+  diff
+  gol
+  regex
+  trie
+  circle
+  existential
+  temps
+  decodes
+  bsearch))
 
 (executable
  (name lazy_evals)
