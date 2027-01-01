@@ -1,3 +1,5 @@
+(* Copyright (c) RenChu Wang - All Rights Reserved *)
+
 (* let* x = value in body   =>   ( let* ) value (fun x -> body)
    With let ( let* ) x f = List.map f x, it becomes List.map (fun x -> body) value
 
