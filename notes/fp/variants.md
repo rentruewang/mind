@@ -31,7 +31,7 @@ UserId(1) + 1             # ok, plain int
 UserId(1) + OrderId(2)    # also ok
 ```
 
-Operator overloading hides the unpacking. Written per type. New name, since redefining `+` shadows the int one.
+**Operator overloading** hides the unpacking. Written per type. New name, since redefining `+` shadows the int one.
 
 ```ocaml
 type money = Money of int
@@ -85,7 +85,7 @@ end = struct
     | Rect (w, h) -> { kind = 1; a = w; b = h }
 end
 
-(* Tranform here. *)
+(* Transform here. *)
 let area s = match Shape.view s with
   | Circle r -> 3.14 *. r *. r
   | Rect (w, h) -> w *. h
