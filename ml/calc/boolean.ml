@@ -21,8 +21,8 @@ let rec parse_expr (cs : char list) : expr * char list =
   | '!' :: '(' :: rest -> (
       match parse_args rest with
       | [ expr ], rest -> (Not expr, rest)
-      | _ -> failwith "Impossible not expression.")
-  | _ -> failwith "Impossible syntax."
+      | _ -> failwith "Impossible not expression")
+  | _ -> failwith "Impossible syntax"
 
 (* Parse "e1,e2,...)" and consume the closing paren *)
 and parse_args (cs : char list) : expr list * char list =
@@ -44,11 +44,9 @@ and parse_args (cs : char list) : expr list * char list =
 let rec eval (e : expr) : bool =
   match e with
   | Lit l -> l
-  | Or [] -> false
-  | And [] -> true
-  | Or (e :: rest) -> eval e || (eval @@ Or rest)
-  | And (e :: rest) -> eval e && (eval @@ And rest)
-  | Not e -> not @@ eval e
+  | Or es -> es |> List.exists eval
+  | And es -> es |> List.for_all eval
+  | Not e -> eval e |> not
 
 let solve s =
   let e, _ = parse_expr (explode s) in
