@@ -1,3 +1,9 @@
 (tests
- (names test_post_order test_lisp)
+ (names
+  boolean
+  in_order
+  post_order
+  test_post_order
+  test_in_order
+  test_boolean)
  (libraries alcotest))

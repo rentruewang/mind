@@ -1,16 +1,18 @@
 (* Copyright (c) RenChu Wang - All Rights Reserved *)
 
-(* let* x = value in body   =>   ( let* ) value (fun x -> body)
-   With let ( let* ) x f = List.map f x, it becomes List.map (fun x -> body) value
+(* Monad.
 
-   So this would fail:
-   let ( let* ) x f = f x in let* x = [1;2;3] in x + 1
-   => ( let* ) [1;2;3] (fun x -> x + 1)
-   => (fun x -> x + 1) [1;2;3]         
-   x is the whole list, not an int
+    let* x = value in body   =>   ( let* ) value (fun x -> body)
+    With let ( let* ) x f = List.map f x, it becomes List.map (fun x -> body) value
 
-   Therefore you need to do let ( let* ) x f = List.map f x, then it would be the above example.
-   *)
+    So this would fail:
+    let ( let* ) x f = f x in let* x = [1;2;3] in x + 1
+    => ( let* ) [1;2;3] (fun x -> x + 1)
+    => (fun x -> x + 1) [1;2;3]         
+    x is the whole list, not an int
+
+    Therefore you need to do let ( let* ) x f = List.map f x,
+    then it would be the above example. *)
 
 (* Calculator example *)
 (* ------------------ *)

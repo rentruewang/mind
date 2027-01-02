@@ -1,5 +1,4 @@
-cmake_minimum_required(VERSION 3.22)
-project(C++)
+cmake_minimum_required(VERSION 4.5)
 
 set(CMAKE_CXX_STANDARD 20)
 set(EXTENSION ".cpp")
