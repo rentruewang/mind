@@ -22,7 +22,7 @@ let rec parse_expr (cs : char list) : expr * char list =
         | _ -> failwith "Invalid token."
       in
       (expr, rest)
-  | _ -> failwith "Impossible syntax"
+  | chars -> no_handle chars
 
 (* Parse "e1,e2,...)" and consume the closing paren *)
 and parse_args (cs : char list) : expr list * char list =
