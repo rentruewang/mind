@@ -43,20 +43,24 @@ let tokenize (s : string) : token list =
 
   convert chars
 
-let ( let@ ) x f = match x with TOp x -> f x | _ -> failwith "disallow"
-
 (* Step 2: each parser returns its expr and the unread tokens *)
 let rec parse_expr (ts : token list) : expr * token list =
   let left, ts = parse_term ts in
-  let@ op = List.hd ts in
-  let right, ts = List.drop 1 ts |> parse_term in
-  (Bin (op, left, right), ts)
+  match ts with
+  | TOp op :: rest ->
+      let right, ts = List.drop 1 ts |> parse_term in
+      (Bin (op, left, right), ts)
+  | _ :: rest -> failwith "disallow"
+  | [] -> (left, ts)
 
 and parse_term (ts : token list) : expr * token list =
   let left, ts = parse_factor ts in
-  let@ op = List.hd ts in
-  let right, ts = List.drop 1 ts |> parse_factor in
-  (Bin (op, left, right), ts)
+  match ts with
+  | TOp op :: rest ->
+      let right, ts = List.drop 1 ts |> parse_factor in
+      (Bin (op, left, right), ts)
+  | _ :: rest -> failwith "disallow"
+  | [] -> (left, ts)
 
 and parse_factor (ts : token list) : expr * token list =
   match ts with
