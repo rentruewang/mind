@@ -43,17 +43,17 @@ let tokenize (s : string) : token list =
 
   convert chars
 
-let rec consume left ts allowed sub_parse =
-  match ts with
-  | TOp op :: ts when List.mem op allowed ->
-      let right, ts = ts |> sub_parse in
-      let left = Bin (op, left, right) in
-      consume left ts allowed sub_parse
-  | _ -> (left, ts)
-
 let parse_consume ts allowed sub_parse =
+  let rec consume left ts =
+    match ts with
+    | TOp op :: ts when List.mem op allowed ->
+        let right, ts = ts |> sub_parse in
+        let left = Bin (op, left, right) in
+        consume left ts
+    | _ -> (left, ts)
+  in
   let left, ts = sub_parse ts in
-  consume left ts allowed sub_parse
+  consume left ts
 
 (* Step 2: each parser returns its expr and the unread tokens *)
 let rec parse_expr (ts : token list) : expr * token list =
