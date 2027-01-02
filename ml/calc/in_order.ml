@@ -43,28 +43,30 @@ let tokenize (s : string) : token list =
 
   convert chars
 
-(* Step 2: each parser returns its expr and the unread tokens *)
-let rec parse_expr (ts : token list) : expr * token list =
-  let left, ts = parse_term ts in
+let rec consume left ts allowed sub_parse =
   match ts with
-  | TOp op :: ts when op = Add || op = Sub ->
-      let right, ts = ts |> parse_term in
-      (Bin (op, left, right), ts)
+  | TOp op :: ts when List.mem op allowed ->
+      let right, ts = ts |> sub_parse in
+      let left = Bin (op, left, right) in
+      consume left ts allowed sub_parse
   | _ -> (left, ts)
 
+let parse_consume ts allowed sub_parse =
+  let left, ts = sub_parse ts in
+  consume left ts allowed sub_parse
+
+(* Step 2: each parser returns its expr and the unread tokens *)
+let rec parse_expr (ts : token list) : expr * token list =
+  parse_consume ts [ Add; Sub ] parse_term
+
 and parse_term (ts : token list) : expr * token list =
-  let left, ts = parse_factor ts in
-  match ts with
-  | TOp op :: ts when op = Mul || op = Div ->
-      let right, ts = ts |> parse_factor in
-      (Bin (op, left, right), ts)
-  | _ -> (left, ts)
+  parse_consume ts [ Mul; Div ] parse_factor
 
 and parse_factor (ts : token list) : expr * token list =
   match ts with
   | LParen :: ts -> (
       let expr, ts = parse_expr ts in
-      match ts with RParen :: ts | ts -> (expr, ts))
+      match ts with RParen :: ts -> (expr, ts) | _ -> failwith "no")
   | TNum x :: ts -> (Num x, ts)
   | TOp Sub :: ts ->
       let expr, ts = parse_factor ts in
