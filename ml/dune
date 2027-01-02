@@ -11,6 +11,7 @@
   decodes
   bsearch
   lazy_evals
+  lru
   test_brackets
   test_diff
   test_gol
@@ -19,5 +20,6 @@
   test_bsearch
   test_existential
   test_temps
-  test_trie)
+  test_trie
+  test_lru)
  (libraries alcotest))
