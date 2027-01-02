@@ -1,0 +1,46 @@
+type tree = Leaf | Node of tree * int * tree
+
+(* Find size or give value if size is desired.. *)
+type size_or_value = Size of int | Found of int
+
+(* This works very similar to let@ = Option.bind *)
+let ( let@ ) x f = match x with Found _ as f -> f | Size size -> f size
+
+let rec find k = function
+  (* If k <= 0 it's already found anyways, so don't care. *)
+  | _ when k <= 0 -> Size k
+  | Leaf -> Size 0
+  | Node (left, value, right) ->
+      let@ sl = find k left in
+      let@ sr = find (k - sl - 1) right in
+      if sl + 1 = k then Found value else Size (sl + 1 + sr)
+
+(* See how nested this is? *)
+let rec find_0 k = function
+  | Leaf -> Size 0
+  | Node (left, value, right) -> (
+      match find_0 k left with
+      | Size size_l -> (
+          if k = size_l + 1 then Found value
+          else
+            match find_0 (k - size_l - 1) right with
+            | Size size_r -> Size (size_l + 1 + size_r)
+            | found -> found)
+      | found -> found)
+
+(* This is find, directly translated from find_0. The guard removes the if/else nest. *)
+let rec find_1 k = function
+  | Leaf -> Size 0
+  | Node (left, value, right) ->
+      let@ sl = find_1 k left in
+      if sl + 1 = k then Found value
+      else
+        let@ sr = find_1 (k - sl - 1) right in
+        Size (sl + 1 + sr)
+
+let kth_smallest (k : int) (t : tree) : int option =
+  (* Since we must find size first before knowing kth, we compute size.
+      But note that we can compute them together like this s.t. it's 1 pass. *)
+  match find k t with
+  | Found v -> Some v
+  | Size _ -> None

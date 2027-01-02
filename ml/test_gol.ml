@@ -1,5 +1,3 @@
-open Mind
-
 let case name grid expected =
   Alcotest.test_case name `Quick (fun () ->
       Alcotest.check
