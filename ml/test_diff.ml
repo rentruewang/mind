@@ -1,4 +1,4 @@
-open Mind.Diff
+open Diff
 
 (* Own types need a printer, to show on failure. *)
 let change =

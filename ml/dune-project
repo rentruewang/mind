@@ -2,6 +2,10 @@
 
 (name ml)
 
+; So that executables can import each other.
+
+(executables_implicit_empty_intf false)
+
 (generate_opam_files true)
 
 (source

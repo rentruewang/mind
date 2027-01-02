@@ -1,4 +1,4 @@
-open Mind.Regex
+open Regex
 
 let case pattern text expected =
   Alcotest.test_case

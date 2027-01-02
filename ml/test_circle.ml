@@ -1,4 +1,4 @@
-open Mind.Circle
+open Circle
 
 let check input expected () =
   Alcotest.(check bool) input expected (is_bounded input)

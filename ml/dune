@@ -1,6 +1,5 @@
-(library
- (name mind)
- (modules
+(tests
+ (names
   brackets
   diff
   gol
@@ -10,14 +9,8 @@
   existential
   temps
   decodes
-  bsearch))
-
-(executable
- (name lazy_evals)
- (modules lazy_evals))
-
-(tests
- (names
+  bsearch
+  lazy_evals
   test_brackets
   test_diff
   test_gol
@@ -27,14 +20,4 @@
   test_existential
   test_temps
   test_trie)
- (modules
-  test_brackets
-  test_diff
-  test_gol
-  test_regex
-  test_circle
-  test_bsearch
-  test_existential
-  test_temps
-  test_trie)
- (libraries alcotest mind))
+ (libraries alcotest))

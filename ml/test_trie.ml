@@ -1,4 +1,4 @@
-open Mind.Trie
+open Trie
 
 let () =
   let check name ok =

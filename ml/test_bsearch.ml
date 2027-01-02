@@ -1,4 +1,4 @@
-open Mind.Bsearch
+open Bsearch
 
 let n l v r = Node (l, v, r)
 let s v = Node (Leaf, v, Leaf)

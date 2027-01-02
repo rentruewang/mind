@@ -1,4 +1,4 @@
-open Mind.Brackets
+open Brackets
 
 let suite is_balanced =
   let case text expected =

@@ -1,4 +1,4 @@
-open Mind.Existential
+open Existential
 
 let print xs =
   print_endline (String.concat " " (List.map (Printf.sprintf "%g") xs))

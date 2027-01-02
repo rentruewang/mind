@@ -1,4 +1,4 @@
-open Mind.Temps
+open Temps
 
 let () =
   assert (
