@@ -7,7 +7,42 @@ type token = TNum of int | TOp of op | LParen | RParen
 type expr = Num of int | Neg of expr | Bin of op * expr * expr
 
 (* Step 1: skip spaces; numbers can have several digits *)
-let tokenize (s : string) : token list = failwith "todo"
+let tokenize (s : string) : token list =
+  let chars = s |> String.to_seq |> List.of_seq in
+
+  let rec find_digits = function
+    | [] -> ([], [])
+    | ('0' .. '9' as h) :: r ->
+        let digits, r = find_digits r in
+        (h :: digits, r)
+    | all -> ([], all)
+  in
+  let find_num chars =
+    let digits, rest = find_digits chars in
+    let number i j = (10 * i) + int_of_char j - int_of_char '0' in
+    (List.fold_left number 0 digits, rest)
+  in
+
+  let rec convert = function
+    | [] -> []
+    | ' ' :: r -> convert r
+    | '0' .. '9' :: _ as p ->
+        let d, r = find_num p in
+        TNum d :: convert r
+    | h :: r ->
+        (match h with
+        | '(' -> LParen
+        | ')' -> RParen
+        | '+' -> TOp Add
+        | '-' -> TOp Sub
+        | '*' -> TOp Mul
+        | '/' -> TOp Div
+        | _ -> failwith "Not possible.")
+        :: convert r
+  in
+
+  convert chars
+
 let ( let@ ) x f = match x with TOp x -> f x | _ -> failwith "disallow"
 
 (* Step 2: each parser returns its expr and the unread tokens *)
