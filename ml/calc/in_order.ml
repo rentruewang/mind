@@ -47,30 +47,28 @@ let tokenize (s : string) : token list =
 let rec parse_expr (ts : token list) : expr * token list =
   let left, ts = parse_term ts in
   match ts with
-  | TOp op :: rest ->
+  | TOp op :: ts when op = Add || op = Sub ->
       let right, ts = List.drop 1 ts |> parse_term in
       (Bin (op, left, right), ts)
-  | _ :: rest -> failwith "disallow"
-  | [] -> (left, ts)
+  | _ -> (left, ts)
 
 and parse_term (ts : token list) : expr * token list =
   let left, ts = parse_factor ts in
   match ts with
-  | TOp op :: rest ->
+  | TOp op :: ts when op = Mul || op = Div ->
       let right, ts = List.drop 1 ts |> parse_factor in
       (Bin (op, left, right), ts)
-  | _ :: rest -> failwith "disallow"
-  | [] -> (left, ts)
+  | _ -> (left, ts)
 
 and parse_factor (ts : token list) : expr * token list =
   match ts with
+  | LParen :: ts -> (
+      let expr, ts = parse_expr ts in
+      match ts with RParen :: ts | ts -> (expr, ts))
   | TNum x :: ts -> (Num x, ts)
   | TOp Sub :: ts ->
       let expr, ts = parse_factor ts in
       (Neg expr, ts)
-  | LParen :: ts -> (
-      let expr, ts = parse_expr ts in
-      match ts with RParen :: ts | ts -> (expr, ts))
   | _ -> failwith "not possible"
 
 let operator = function
