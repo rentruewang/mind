@@ -65,4 +65,4 @@ jobs:
       - name: 🏃 ocamlformat
         uses: ocaml/setup-ocaml/lint-fmt@v3
         with:
-          working-directory: ml
+          working-directory: ./

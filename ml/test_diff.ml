@@ -25,7 +25,7 @@ let () =
           case "insert" [ "a"; "c" ] [ "a"; "b"; "c" ]
             [ Keep "a"; Add "b"; Keep "c" ];
           case "change" [ "a"; "b"; "c" ] [ "a"; "x"; "c" ]
-            [ Keep "a"; Remove "b"; Add "x"; Keep "c" ];
+            [ Keep "a"; Add "x"; Remove "b"; Keep "c" ];
           case "move" [ "a"; "b"; "c" ] [ "b"; "c"; "a" ]
             [ Remove "a"; Keep "b"; Keep "c"; Add "a" ];
         ] );
