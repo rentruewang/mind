@@ -8,14 +8,46 @@ type expr = Num of int | Neg of expr | Bin of op * expr * expr
 
 (* Step 1: skip spaces; numbers can have several digits *)
 let tokenize (s : string) : token list = failwith "todo"
+let ( let@ ) x f = match x with TOp x -> f x | _ -> failwith "disallow"
 
 (* Step 2: each parser returns its expr and the unread tokens *)
-let rec parse_expr (ts : token list) : expr * token list = failwith "todo"
-and parse_term (ts : token list) : expr * token list = failwith "todo"
-and parse_factor (ts : token list) : expr * token list = failwith "todo"
+let rec parse_expr (ts : token list) : expr * token list =
+  let left, ts = parse_term ts in
+  let@ op = List.hd ts in
+  let right, ts = List.drop 1 ts |> parse_term in
+  (Bin (op, left, right), ts)
+
+and parse_term (ts : token list) : expr * token list =
+  let left, ts = parse_factor ts in
+  let@ op = List.hd ts in
+  let right, ts = List.drop 1 ts |> parse_factor in
+  (Bin (op, left, right), ts)
+
+and parse_factor (ts : token list) : expr * token list =
+  match ts with
+  | TNum x :: ts -> (Num x, ts)
+  | TOp Sub :: ts ->
+      let expr, ts = parse_factor ts in
+      (Neg expr, ts)
+  | LParen :: ts -> (
+      let expr, ts = parse_expr ts in
+      match ts with RParen :: ts | ts -> (expr, ts))
+  | _ -> failwith "not possible"
+
+let operator = function
+  | Add -> ( + )
+  | Sub -> ( - )
+  | Mul -> ( * )
+  | Div -> ( / )
 
 (* Step 3 *)
-let rec eval (e : expr) : int = failwith "todo"
+let rec eval (e : expr) : int =
+  match e with
+  | Num i -> i
+  | Neg e -> -1 * eval e
+  | Bin (op, left, right) ->
+      let l = eval left and r = eval right in
+      operator op l r
 
 let solve (s : string) : int =
   match parse_expr (tokenize s) with
