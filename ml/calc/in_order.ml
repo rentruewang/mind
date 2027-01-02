@@ -48,7 +48,7 @@ let rec parse_expr (ts : token list) : expr * token list =
   let left, ts = parse_term ts in
   match ts with
   | TOp op :: ts when op = Add || op = Sub ->
-      let right, ts = List.drop 1 ts |> parse_term in
+      let right, ts = ts |> parse_term in
       (Bin (op, left, right), ts)
   | _ -> (left, ts)
 
@@ -56,7 +56,7 @@ and parse_term (ts : token list) : expr * token list =
   let left, ts = parse_factor ts in
   match ts with
   | TOp op :: ts when op = Mul || op = Div ->
-      let right, ts = List.drop 1 ts |> parse_factor in
+      let right, ts = ts |> parse_factor in
       (Bin (op, left, right), ts)
   | _ -> (left, ts)
 
