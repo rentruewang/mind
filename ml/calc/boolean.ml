@@ -26,20 +26,19 @@ let rec parse_expr (cs : char list) : expr * char list =
 
 (* Parse "e1,e2,...)" and consume the closing paren *)
 and parse_args (cs : char list) : expr list * char list =
-  match cs with
-  | [] -> ([], [])
-  | _ -> (
-      let expr, rest = parse_expr cs in
-      match rest with
-      | [] -> ([], [])
-      (* Finish recursion. *)
-      | ')' :: rest -> ([ expr ], rest)
-      (* Loop the next. *)
-      | ',' :: rest ->
-          let next, rest = parse_args rest in
-          (expr :: next, rest)
-      (* Should not exist. *)
-      | chars -> no_handle chars)
+  if cs = [] then ([], [])
+  else
+    let expr, rest = parse_expr cs in
+    match rest with
+    | [] -> ([], [])
+    (* Finish recursion. *)
+    | ')' :: rest -> ([ expr ], rest)
+    (* Loop the next. *)
+    | ',' :: rest ->
+        let next, rest = parse_args rest in
+        (expr :: next, rest)
+    (* Should not exist. *)
+    | chars -> no_handle chars
 
 let rec eval (e : expr) : bool =
   match e with
