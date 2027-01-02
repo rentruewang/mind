@@ -11,17 +11,17 @@ let rec parse_expr (cs : char list) : expr * char list =
   match cs with
   | 't' :: rest -> (Lit true, rest)
   | 'f' :: rest -> (Lit false, rest)
-  | '&' :: '(' :: rest ->
+  | head :: '(' :: rest ->
       let exprs, rest = parse_args rest in
-      (And exprs, rest)
-  | '|' :: '(' :: rest ->
-      let exprs, rest = parse_args rest in
-      (Or exprs, rest)
-  (* Only single expression possible. Need to close the ) by itself. *)
-  | '!' :: '(' :: rest -> (
-      match parse_args rest with
-      | [ expr ], rest -> (Not expr, rest)
-      | _ -> failwith "Impossible not expression")
+      let expr =
+        match (head, exprs) with
+        | '&', _ -> And exprs
+        | '|', _ -> Or exprs
+        (* Only single expression possible. *)
+        | '!', [ expr ] -> Not expr
+        | _ -> failwith "Invalid token."
+      in
+      (expr, rest)
   | _ -> failwith "Impossible syntax"
 
 (* Parse "e1,e2,...)" and consume the closing paren *)
